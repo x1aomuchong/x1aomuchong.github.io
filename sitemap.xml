@@ -2,6 +2,150 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://x1aomuchong.github.io/2022/05/17/cf1634f-fibonacci-additions/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2024/03/13/p3822-integer/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2024/09/26/p9984-a-graph-problem/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2024/04/14/p6727-oop/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2023/02/23/cf1693c-keshi-amshz/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2023/07/12/cf1844e-great-grids/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2023/03/07/cf1794e-labeling-tree-distances/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2024/08/06/cf1993d-med-imize/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2024/12/27/farewell/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2023/12/02/2022-provincial-selection-tree/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2024/07/24/rating-is-slipping-away/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2024/07/02/cf1987e-wonderful-tree/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2024/04/08/p6596-how-many-of-them/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2024/07/14/uoj-noi-round-2024/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2023/11/15/noip-2023/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/2023/10/17/csps-2023/</loc>
+    
+    <lastmod>2026-12-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://x1aomuchong.github.io/2026/09/27/photopeaks-demo/</loc>
     
     <lastmod>2026-10-08</lastmod>
@@ -76,78 +220,253 @@
 
   <url>
     <loc>https://x1aomuchong.github.io/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
   
   <url>
-    <loc>https://x1aomuchong.github.io/tags/%E6%B5%8B%E8%AF%95/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <loc>https://x1aomuchong.github.io/tags/OI/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://x1aomuchong.github.io/tags/%E5%AD%A6%E6%9C%AF/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <loc>https://x1aomuchong.github.io/tags/%E9%A2%98%E8%A7%A3/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://x1aomuchong.github.io/tags/%E5%9B%BE%E8%AE%BA/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <loc>https://x1aomuchong.github.io/tags/%E7%9C%81%E9%80%89/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://x1aomuchong.github.io/tags/%E5%85%AC%E5%91%8A/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <loc>https://x1aomuchong.github.io/tags/%E8%AE%A1%E6%95%B0/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/Codeforces/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E5%B7%AE%E5%88%86/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://x1aomuchong.github.io/tags/%E6%95%B0%E5%AD%A6/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://x1aomuchong.github.io/tags/%E5%9B%9E%E5%BF%86%E5%BD%95/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <loc>https://x1aomuchong.github.io/tags/%E5%9B%BE%E8%AE%BA/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://x1aomuchong.github.io/tags/OI/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <loc>https://x1aomuchong.github.io/tags/%E6%9C%80%E7%9F%AD%E8%B7%AF/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E6%9E%84%E9%80%A0/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E6%A0%91%E5%BD%A2DP/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E6%8D%A2%E6%A0%B9DP/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E5%93%88%E5%B8%8C/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E4%BA%8C%E5%88%86/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/WQS%E4%BA%8C%E5%88%86/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/CSP-S/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E6%B8%B8%E8%AE%B0/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://x1aomuchong.github.io/tags/%E7%94%9F%E6%B4%BB/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E9%9A%8F%E7%AC%94/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E6%91%84%E5%BD%B1/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E6%B5%8B%E8%AF%95/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/NOIP/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/NOI/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E4%BD%8D%E8%BF%90%E7%AE%97/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/USACO/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/Kruskal%E9%87%8D%E6%9E%84%E6%A0%91/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/COCI/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E5%AD%97%E7%AC%A6%E4%B8%B2/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://x1aomuchong.github.io/tags/%E7%A7%91%E7%A0%94/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://x1aomuchong.github.io/tags/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E6%AF%94%E8%B5%9B/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E6%80%BB%E7%BB%93/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E5%AD%A6%E6%9C%AF/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E5%85%AC%E5%91%8A/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://x1aomuchong.github.io/tags/%E5%9B%9E%E5%BF%86%E5%BD%95/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>

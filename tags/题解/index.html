@@ -1,0 +1,549 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=dark>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/unnamed.png">
+  <link rel="icon" href="/img/unnamed.png">
+  
+    <link rel="canonical" href="https://x1aomuchong.github.io/tags/题解/"/>
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="x1aomuchong">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="小木虫的技术报告、科学探究以及生活杂谈 | Tech notes, science explorations &amp; life musings">
+<meta property="og:type" content="website">
+<meta property="og:title" content="标签 - 题解">
+<meta property="og:url" content="https://x1aomuchong.github.io/tags/%E9%A2%98%E8%A7%A3/index.html">
+<meta property="og:site_name" content="小木虫的个人主页">
+<meta property="og:description" content="小木虫的技术报告、科学探究以及生活杂谈 | Tech notes, science explorations &amp; life musings">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="x1aomuchong">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>标签 - 题解 - 小木虫的个人主页</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom-fancy.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"x1aomuchong.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":"G-ZCJHSL7KMV"},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+    <!-- Google tag (gtag.js) -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        Fluid.utils.createScript("https://www.googletagmanager.com/gtag/js?id=G-ZCJHSL7KMV", function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', 'G-ZCJHSL7KMV');
+        });
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+
+
+  
+  
+<!-- hexo injector head_end start --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha512-fHwaWebuwA7NSF5Qg/af4UeDx9XqUpYpOGgubo3yWu+b2IQR4UeQwbb42Ti7gVAjNtVoI/I9TEoYeu9omwcC6g==" crossorigin="anonymous" referrerpolicy="no-referrer" /><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="小木虫的个人主页" type="application/atom+xml">
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 80vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>小木虫的个人主页</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/aboutme/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/2.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      
+        <div class="banner-text text-center fade-in-up">
+          <div class="h2">
+            
+              <span id="subtitle" data-typed-text="标签 - 题解"></span>
+            
+          </div>
+
+          
+        </div>
+      
+
+      
+        <div class="scroll-down-bar">
+          <i class="iconfont icon-arrowdown"></i>
+        </div>
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+
+
+  </header>
+
+  <main>
+    
+      <div class="container nopadding-x-md">
+        <div id="board"
+          >
+          
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-md-10 m-auto">
+                
+
+<div class="list-group">
+  <p class="h4">共计 12 篇文章</p>
+  <hr>
+  
+  
+    
+      
+      <p class="h5">2023</p>
+    
+    <a href="/2023/12/02/2022-provincial-selection-tree/" class="list-group-item list-group-item-action">
+      <time>12-02</time>
+      <div class="list-group-item-title">【省选做题】[省选联考 2022] 填树</div>
+    </a>
+  
+    
+      
+      <p class="h5">2022</p>
+    
+    <a href="/2022/05/17/cf1634f-fibonacci-additions/" class="list-group-item list-group-item-action">
+      <time>05-17</time>
+      <div class="list-group-item-title">【CF近代计划】CF1634F Fibonacci Additions</div>
+    </a>
+  
+    
+      
+      <p class="h5">2023</p>
+    
+    <a href="/2023/02/23/cf1693c-keshi-amshz/" class="list-group-item list-group-item-action">
+      <time>02-23</time>
+      <div class="list-group-item-title">【CF思维训练】CF1693C Keshi in Search of AmShZ</div>
+    </a>
+  
+    
+    <a href="/2023/07/12/cf1844e-great-grids/" class="list-group-item list-group-item-action">
+      <time>07-12</time>
+      <div class="list-group-item-title">【CF思维训练】CF1844E Great Grids</div>
+    </a>
+  
+    
+      
+      <p class="h5">2024</p>
+    
+    <a href="/2024/07/02/cf1987e-wonderful-tree/" class="list-group-item list-group-item-action">
+      <time>07-02</time>
+      <div class="list-group-item-title">题解：CF1987E Wonderful Tree!</div>
+    </a>
+  
+    
+      
+      <p class="h5">2023</p>
+    
+    <a href="/2023/03/07/cf1794e-labeling-tree-distances/" class="list-group-item list-group-item-action">
+      <time>03-07</time>
+      <div class="list-group-item-title">【CF思维训练】CF1794E Labeling the Tree with Distances</div>
+    </a>
+  
+    
+      
+      <p class="h5">2024</p>
+    
+    <a href="/2024/08/06/cf1993d-med-imize/" class="list-group-item list-group-item-action">
+      <time>08-06</time>
+      <div class="list-group-item-title">题解：CF1993D Med-imize</div>
+    </a>
+  
+    
+    <a href="/2024/03/13/p3822-integer/" class="list-group-item list-group-item-action">
+      <time>03-13</time>
+      <div class="list-group-item-title">题解：P3822 [NOI2017] 整数</div>
+    </a>
+  
+    
+    <a href="/2024/04/08/p6596-how-many-of-them/" class="list-group-item list-group-item-action">
+      <time>04-08</time>
+      <div class="list-group-item-title">极简题解：P6596 How Many of Them</div>
+    </a>
+  
+    
+    <a href="/2024/09/26/p9984-a-graph-problem/" class="list-group-item list-group-item-action">
+      <time>09-26</time>
+      <div class="list-group-item-title">题解：P9984 [USACO23DEC] A Graph Problem P</div>
+    </a>
+  
+</div>
+
+
+  <nav aria-label="navigation">
+    <span class="pagination" id="pagination">
+      <span class="page-number current">1</span><a class="page-number" href="/tags/%E9%A2%98%E8%A7%A3/page/2/#board">2</a><a class="extend next" rel="next" href="/tags/%E9%A2%98%E8%A7%A3/page/2/#board"><i class="iconfont icon-arrowright"></i></a>
+    </span>
+  </nav>
+
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量 
+        <span id="busuanzi_value_site_pv"></span>
+         次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数 
+        <span id="busuanzi_value_site_uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+  
+<script src="/js/slogan-random.js"></script>
+<script src="/js/post-share.js"></script>
+<script src="/js/motion.js"></script>
+<script src="/js/custom-fancy.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+  
+  <div id="gt-minimal" class="gt-minimal" aria-label="翻译此页">
+  <button type="button" id="gt-minimal-btn" class="gt-minimal-btn" title="翻译">🌐</button>
+  <div id="gt-minimal-host" class="gt-minimal-host" hidden></div>
+</div>
+<script>
+  (function(){
+    var btn=document.getElementById("gt-minimal-btn");
+    var host=document.getElementById("gt-minimal-host");
+    var loaded=false;
+    function cleanGoogleUI(){
+      var combo=host.querySelector(".goog-te-combo")||host.querySelector("select");
+      if(!combo) return;
+      if(combo.parentNode!==host) host.appendChild(combo);
+      Array.prototype.slice.call(host.childNodes).forEach(function(n){if(n!==combo) host.removeChild(n);});
+    }
+    function watchHost(){
+      var obs=new MutationObserver(function(){
+        obs.disconnect();
+        cleanGoogleUI();
+        setTimeout(function(){obs.observe(host,{childList:true,subtree:true});},0);
+      });
+      obs.observe(host,{childList:true,subtree:true});
+    }
+    function init(){
+      if(loaded) return; loaded=true;
+      window.googleTranslateElementInit=function(){
+        new google.translate.TranslateElement({
+          pageLanguage:"zh-CN",
+          includedLanguages:"en,zh-CN,zh-TW,fr,de,es,ru,ja,ko,ar,it,pt,th,vi",
+          autoDisplay:false
+        },"gt-minimal-host");
+        watchHost();
+      };
+      var s=document.createElement("script");
+      s.src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      document.body.appendChild(s);
+    }
+    btn.addEventListener("click",function(){
+      if(host.hasAttribute("hidden")){host.removeAttribute("hidden");init();}
+      else{host.setAttribute("hidden","");}
+    });
+  })();
+</script>
+<style>
+  .goog-te-banner-frame{display:none !important;}
+  body{top:0 !important;}
+  .goog-logo-link,.goog-te-gadget span,.goog-te-gadget-icon{display:none !important;}
+  .goog-te-gadget{font-size:0 !important;margin:0 !important;padding:0 !important;}
+  .goog-tooltip,.goog-tooltip:hover{display:none !important;}
+  .goog-text-highlight{box-shadow:none !important;background-color:transparent !important;}
+</style>
+</body>
+</html>
