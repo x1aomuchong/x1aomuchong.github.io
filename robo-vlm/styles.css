@@ -103,6 +103,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .section-header > p { grid-column: 7 / 11; max-width: 460px; color: var(--gray); font-size: 13px; line-height: 1.8; }
 .section-english { grid-column: 11 / 13; color: var(--gray); text-align: right; }
 .subsection-heading { display: grid; grid-template-columns: 54px 1fr 1.2fr; align-items: baseline; gap: var(--gap); }
+#evaluation > .subsection-heading { margin-inline: var(--pad); }
 .subsection-heading > span { color: var(--red); font-size: 12px; font-weight: 700; }
 .subsection-heading h3 { font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -0.04em; }
 .subsection-heading > p { color: var(--gray); font-size: 12px; }
