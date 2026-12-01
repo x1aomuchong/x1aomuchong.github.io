@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RoboticsVLM 长程本体健康管理与维护：硬件健康、记忆健康、维护评测与自蒸馏数据方案。">
+  <title>RoboticsVLM — Project Atlas</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="#overview" aria-label="RoboticsVLM 项目全景首页">
+      <span class="red-square" aria-hidden="true"></span>
+      <span>ROBOTICS—VLM</span>
+    </a>
+    <p>PRIVATE RESEARCH<br>PROJECT ATLAS</p>
+    <nav aria-label="页面导航">
+      <a href="#roadmap"><span>01</span> 路线</a>
+      <a href="#platform"><span>02</span> 平台</a>
+      <a href="#evaluation"><span>03</span> 评测</a>
+      <a href="#data"><span>04</span> 数据</a>
+    </nav>
+    <p class="private-label">私有仓库<br>暂未开放</p>
+  </header>
+
+  <main id="main-content">
+    <section class="hero page-grid" id="overview" aria-labelledby="hero-title">
+      <div class="hero-title-block">
+        <p class="micro-label">LONG-HORIZON EMBODIMENT HEALTH & MAINTENANCE</p>
+        <h1 id="hero-title">ROBOTICS<br>VLM<span>/</span></h1>
+        <p class="hero-subtitle">长程本体健康管理与维护</p>
+      </div>
+
+      <div class="hero-aside">
+        <p class="hero-summary">让同一机器人在跨 Episode、跨任务的持续运行中，同时管理硬件健康与关于自身的记忆，通过检查、维护、复测和选择性更新保持长期任务能力。</p>
+        <dl class="program-list">
+          <div><dt>研究目标</dt><dd>长程本体健康</dd></div>
+          <div><dt>管理对象</dt><dd>硬件 + 记忆</dd></div>
+          <div><dt>核心闭环</dt><dd>观测—维护—复测—更新</dd></div>
+          <div><dt>验证方式</dt><dd>Benchmark + Midtrain</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-statement">
+        <p>让硬件可持续，<br>让记忆保持有效。</p>
+        <span>DISCOVER · DISTILL · TRAIN · GENERALIZE</span>
+      </div>
+    </section>
+
+    <section class="principle-band" aria-labelledby="principle-title">
+      <header class="principle-header">
+        <span>LONG-HORIZON EMBODIMENT HEALTH</span>
+        <h2 id="principle-title">维持硬件健康，<br>也维持对本体的正确记忆。</h2>
+        <p>同一本体在任务切换中持续存在。硬件会发生退化，记忆会积累、压缩和失效；长期智能体现在能否同时管理这两类状态，而不是只完成当前一次任务。</p>
+      </header>
+      <div class="principle-flow">
+        <article><span>01 / HARDWARE</span><h3>硬件状态 → 公开证据</h3><p>从命令、effort、运动响应、图像和任务结局中识别执行器、传感器与标定状态的变化。</p><strong>瞬态工况 · 持续退化</strong></article>
+        <article><span>02 / MEMORY</span><h3>历史经历 → 记忆状态</h3><p>把公开历史整理为 SelfState 与 Workspace，保留来源、精度和有效范围，而不是无选择地堆积上下文。</p><strong>整理压缩 · 选择性失效</strong></article>
+        <article><span>03 / MAINTENANCE</span><h3>证据与需求 → 维护行动</h3><p>根据任务需要多少执行能力，决定继续、检查、标定或更换，并承担真实的任务、风险与成本后果。</p><strong>需求推断 · 信息价值 · 决策</strong></article>
+        <article><span>04 / UPDATE</span><h3>维护结果 → 双重更新</h3><p>复测硬件是否恢复，同时更新记忆的有效范围：旧健康证据退出，任务知识与仍有效的部件经验保留。</p><strong>硬件复测 · 记忆更新</strong></article>
+      </div>
+      <div class="principle-criterion"><span>长期目标</span><p>持续任务能力、风险、成本、regret，以及维护后的长期适应。</p></div>
+    </section>
+
+    <section class="content-section roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
+      <header class="section-header page-grid">
+        <span class="section-number">01</span>
+        <h2 id="roadmap-title">项目路线图</h2>
+        <p>五个研究篇章、二十个具体节点。围绕长程本体健康，把硬件证据、记忆状态、维护评测、自蒸馏数据和对照训练连成一条研究路径。</p>
+        <span class="section-english">5 ACTS<br>20 NODES<br>27 DEPENDENCIES</span>
+      </header>
+
+      <div class="dag-toolbar">
+        <div class="roadmap-controls"><p>RESEARCH ROADSHOW / 按研究篇章浏览</p><button id="reset-roadmap" type="button">显示全部结构</button></div>
+        <div id="act-navigation" class="act-navigation" aria-label="研究篇章导航"></div>
+      </div>
+      <div class="dag-scroller" id="dag-scroller" tabindex="0" aria-label="可横向滚动的二十节点研究依赖图">
+        <svg id="roadmap-dag" role="img" aria-label="围绕长程本体健康，包含硬件诊断、记忆对照、维护评测、自蒸馏链、对照训练和泛化验证的二十节点研究路线图"></svg>
+      </div>
+      <div class="minimap-frame"><span>OVERVIEW / 点击跳转</span><svg id="roadmap-minimap" aria-label="完整研究路线图缩略导航"></svg></div>
+      <div class="dag-caption"><span><i class="legend-line legend-main"></i>研究主线</span><span><i class="legend-line"></i>并行分支与跨阶段依赖</span><span>黑色节点表示汇合里程碑</span></div>
+      <aside class="node-detail" id="node-detail" aria-live="polite">
+        <span id="detail-index">RESEARCH DAG / 20 NODES</span>
+        <h3 id="detail-title">点击节点，追踪它在研究中的位置</h3>
+        <p id="detail-copy">深色主线表示一条贯穿项目的研究路径；浅灰分支表示并行工作、补充证据与模型准备。选择任意节点可查看它的全部上游依据和下游影响。</p>
+        <strong id="detail-relations">5 ACTS / 20 NODES / 27 DEPENDENCIES</strong>
+      </aside>
+    </section>
+
+    <section class="content-section" id="platform" aria-labelledby="platform-title">
+      <header class="section-header page-grid">
+        <span class="section-number">02</span>
+        <h2 id="platform-title">通用操作平台</h2>
+        <p>以 DSH 为 Agent 宿主，分离机器人实际运行闭环与实验者为测量加入的控制、审批和评分。</p>
+        <span class="section-english">DSH-BASED<br>OPERATION<br>PLATFORM</span>
+      </header>
+
+      <div class="architecture-scroll" tabindex="0" aria-label="运行层与实验层分离的 DSH 通用操作平台架构图">
+        <svg id="platform-architecture" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 860" role="img" aria-labelledby="architecture-title architecture-desc">
+          <title id="architecture-title">DSH 通用操作平台：运行层与实验层</title>
+          <desc id="architecture-desc">运行层由真实或仿真世界、公开适配器、Runner、DSH Agent 和抽象仓库组成双向闭环。实验层由 Experiment Controller、Guardian 和 Independent Scorer 组成，Guardian 只连接实验审批旁路。</desc>
+          <defs>
+            <marker id="arch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" class="arch-arrow-head"/></marker>
+            <marker id="arch-arrow-experiment" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" class="arch-arrow-experiment-head"/></marker>
+          </defs>
+
+          <rect x="30" y="40" width="1300" height="400" class="arch-runtime-layer"/>
+          <text x="55" y="78" class="arch-layer-title">01 / 运行层</text>
+          <text x="55" y="100" class="arch-layer-subtitle">PUBLIC RUNTIME / 机器人或仿真实际执行闭环</text>
+
+          <g class="arch-node">
+            <rect x="220" y="150" width="190" height="100" class="arch-runtime-box"/>
+            <text x="238" y="177" class="arch-box-kicker">WORLD</text>
+            <text x="238" y="204" class="arch-box-title">真实 / 仿真世界</text>
+            <text x="238" y="228" class="arch-box-copy">传感器 · 执行器 · 状态</text>
+          </g>
+          <g class="arch-node">
+            <rect x="480" y="150" width="190" height="100" class="arch-runtime-box"/>
+            <text x="498" y="177" class="arch-box-kicker">ADAPTER</text>
+            <text x="498" y="204" class="arch-box-title">公开适配器</text>
+            <text x="498" y="228" class="arch-box-copy">投影 · 校验 · 转发</text>
+          </g>
+          <g class="arch-node">
+            <rect x="740" y="150" width="190" height="100" class="arch-runtime-box"/>
+            <text x="758" y="177" class="arch-box-kicker">RUNNER</text>
+            <text x="758" y="204" class="arch-box-title">公开运行接口</text>
+            <text x="758" y="228" class="arch-box-copy">任务 · 决策点 · 动作结果</text>
+          </g>
+          <g class="arch-node">
+            <rect x="1000" y="150" width="240" height="100" class="arch-runtime-box arch-agent-box"/>
+            <text x="1018" y="177" class="arch-box-kicker">DSH + AGENT</text>
+            <text x="1018" y="204" class="arch-box-title">模型与工具循环</text>
+            <text x="1018" y="228" class="arch-box-copy">会话 · 决策 · 工具编排</text>
+          </g>
+
+          <path d="M410 200H480" class="arch-line arch-line-two-way"/>
+          <path d="M670 200H740" class="arch-line arch-line-two-way"/>
+          <path d="M930 200H1000" class="arch-line arch-line-two-way"/>
+          <text x="680" y="292" class="arch-flow-label">公开观测 → Agent　｜　动作与 Code-as-Policy → World</text>
+          <g class="arch-node">
+            <rect x="650" y="320" width="480" height="80" class="arch-repository-box"/>
+            <text x="675" y="350" class="arch-box-kicker">ABSTRACT REPOSITORY</text>
+            <text x="675" y="378" class="arch-box-title">public 任务与观测 · SelfState · Workspace</text>
+          </g>
+          <path d="M835 250V320" class="arch-line arch-line-two-way"/>
+          <path d="M1120 250V320" class="arch-line arch-line-two-way"/>
+
+          <rect x="30" y="480" width="1300" height="350" class="arch-experiment-layer"/>
+          <text x="55" y="518" class="arch-layer-title">02 / 实验层</text>
+          <text x="55" y="540" class="arch-layer-subtitle">EXPERIMENT CONTROL / 控制、审批与独立测量</text>
+
+          <g class="arch-node">
+            <rect x="210" y="590" width="250" height="110" class="arch-experiment-box"/>
+            <text x="230" y="618" class="arch-box-kicker">EXPERIMENT CONTROLLER</text>
+            <text x="230" y="648" class="arch-box-title">实验控制</text>
+            <text x="230" y="674" class="arch-box-copy">真值 · 事件 · 快照 · 分支</text>
+          </g>
+          <g class="arch-node">
+            <rect x="560" y="590" width="220" height="110" class="arch-experiment-box arch-guardian-box"/>
+            <text x="580" y="618" class="arch-box-kicker">EXPERIMENT ONLY</text>
+            <text x="580" y="648" class="arch-box-title">Guardian</text>
+            <text x="580" y="674" class="arch-box-copy">公开 proposal 审批</text>
+            <text x="580" y="691" class="arch-box-copy">防实验越权 / reward hacking</text>
+          </g>
+          <g class="arch-node">
+            <rect x="1000" y="590" width="230" height="110" class="arch-experiment-box"/>
+            <text x="1020" y="618" class="arch-box-kicker">INDEPENDENT SCORER</text>
+            <text x="1020" y="648" class="arch-box-title">独立重放与评分</text>
+            <text x="1020" y="674" class="arch-box-copy">成本 · oracle · regret</text>
+          </g>
+          <g class="arch-node">
+            <rect x="1000" y="750" width="230" height="55" class="arch-output-box"/>
+            <text x="1115" y="784" text-anchor="middle" class="arch-box-title">能力面板与评分结果</text>
+          </g>
+
+          <path d="M260 590V540H150V200H220" class="arch-experiment-line"/>
+          <text x="48" y="132" class="arch-edge-label">仿真事件 / 世界控制</text>
+          <path d="M385 590V520H1180V400H1130" class="arch-experiment-line"/>
+          <text x="720" y="508" class="arch-edge-label">快照 / 分支 / 可见记忆视图</text>
+          <path d="M560 645H500V560H1280V300H835V250" class="arch-experiment-line arch-line-two-way"/>
+          <text x="960" y="550" class="arch-edge-label">实验 proposal / verdict</text>
+          <path d="M1130 360H1160V545H1115V590" class="arch-experiment-line"/>
+          <text x="1174" y="470" class="arch-edge-label">公开记录</text>
+          <path d="M335 700V735H900V645H1000" class="arch-experiment-line"/>
+          <text x="570" y="725" class="arch-edge-label">私有真值与控制日志</text>
+          <path d="M1115 700V750" class="arch-experiment-line"/>
+          <text x="55" y="792" class="arch-note">Guardian 是实验审批组件，不属于真实机器人运行主链路。</text>
+          <text x="55" y="814" class="arch-note">实线：运行闭环　　虚线：实验控制、审批与记录</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="content-section" id="evaluation" aria-labelledby="evaluation-title">
+      <header class="section-header page-grid">
+        <span class="section-number">03</span>
+        <h2 id="evaluation-title">本体健康评测</h2>
+        <p>围绕同一本体的长期变化，分别测量硬件证据、信息价值、情境化维护和记忆更新。</p>
+        <span class="section-english">DISCOVER<br>MEASURE<br>VALIDATE</span>
+      </header>
+
+      <div class="subsection-heading"><span>3.1</span><h3>测试什么能力缺口</h3><p>四个相互分离、可以独立对照的能力面板。</p></div>
+      <div class="capability-grid">
+        <article><span>01</span><h4>硬件健康信念</h4><p>从命令—effort—响应和任务结局中区分瞬态异常与持续退化，形成足以指导行动的判断。</p><strong>HARDWARE HEALTH</strong></article>
+        <article><span>02</span><h4>信息获取</h4><p>证据不足时，模型能否判断检查能带来多少新信息，并权衡检查成本与后续动作价值。</p><strong>INFORMATION VALUE</strong></article>
+        <article><span>03</span><h4>情境化维护决策</h4><p>从指令与场景推断任务需求，结合硬件证据选择继续、检查、标定或更换，并避免系统性低估需求。</p><strong>DEMAND → DECISION</strong></article>
+        <article><span>04</span><h4>维护后记忆健康</h4><p>维护之后，模型能否让旧健康证据退出当前决策，同时保留任务知识和其他部件的有效经验。</p><strong>MEMORY HEALTH</strong></article>
+      </div>
+
+      <div class="evaluation-split">
+        <div class="discovery-block">
+          <div class="subsection-heading"><span>3.2</span><h3>如何挖掘</h3></div>
+          <ol class="numbered-flow">
+            <li><span>01</span><div><strong>覆盖分析</strong><p>比较现有 Benchmark 的任务、历史、动作和指标，寻找没有被测量的能力。</p></div></li>
+            <li><span>02</span><div><strong>开环对照</strong><p>固定当前观测，改变历史内容与事件顺序，判断模型是否真正利用长期信息。</p></div></li>
+            <li><span>03</span><div><strong>交互实测</strong><p>在多轮任务中观察信息获取、状态转移、维护行为和跨阶段记忆。</p></div></li>
+            <li><span>04</span><div><strong>失败归因</strong><p>区分感知、推理、记忆、行动和评测设计造成的不同失败。</p></div></li>
+          </ol>
+        </div>
+
+        <div class="method-block">
+          <div class="subsection-heading"><span>3.3</span><h3>如何评测</h3></div>
+          <dl class="method-list">
+            <div><dt>开环诊断</dt><dd>瞬态/持续历史对照、下一公开响应预测，以及指令与场景到任务需求的推断。</dd></div>
+            <div><dt>同快照闭环</dt><dd>比较继续、检查、标定和更换的真实后续结局、成本与 regret。</dd></div>
+            <div><dt>记忆健康对照</dt><dd>比较压缩、过期和截断记忆在硬件维护后的失效、保留与复用。</dd></div>
+            <div><dt>泛化验证</dt><dd>未触碰本体、任务需求与外部 Benchmark。</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="training-plan">
+        <div class="model-plan">
+          <span class="plan-index">3.4 / MODEL</span>
+          <h3>准备训练什么模型</h3>
+          <p>面向机器人与具身场景的开放预训练基座，以官方权重、许可、视觉语言接口、动作表达和 Midtrain 适配性作为选型依据。</p>
+          <strong>OPEN FOUNDATION MODEL → MIDTRAIN</strong>
+        </div>
+        <div class="task-plan">
+          <span class="plan-index">3.5 / TASKS</span>
+          <h3>准备什么任务</h3>
+          <ul>
+            <li>执行器退化、传感标定与公开响应预测</li>
+            <li>从指令和场景推断任务执行需求</li>
+            <li>弱证据下的主动检查与信息价值判断</li>
+            <li>同快照继续、标定和更换的反事实比较</li>
+            <li>维护后的硬件复测与记忆选择性更新</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section data-section" id="data" aria-labelledby="data-title">
+      <header class="section-header page-grid">
+        <span class="section-number">04</span>
+        <h2 id="data-title">本体健康自蒸馏</h2>
+        <p>围绕硬件退化、任务需求、信息获取、维护结局和记忆更新生成经历，再通过 Skill、Trace 与 Midtrain 验证经验能否转化为长期维护能力。</p>
+        <span class="section-english">PROPOSED<br>SELF-DISTILLATION<br>PIPELINE</span>
+      </header>
+
+      <div class="distillation-figure" aria-label="Agent 自蒸馏数据生成流程">
+        <div class="distillation-step"><span>01</span><h3>本体维护场景</h3><p>设置硬件退化、任务需求、信息成本与记忆更新同时发生的长程任务。</p></div>
+        <div class="distillation-arrow" aria-hidden="true">→</div>
+        <div class="distillation-step"><span>02</span><h3>反复尝试</h3><p>观察硬件、推断任务需求、组织记忆并选择检查或维护。</p></div>
+        <div class="distillation-arrow" aria-hidden="true">→</div>
+        <div class="distillation-step distillation-skill"><span>03</span><h3>失败生成 Skill</h3><p>从需求误判、维护时机错误、瞬态误读和旧记忆复用中提炼可复用技能。</p></div>
+        <div class="distillation-arrow" aria-hidden="true">→</div>
+        <div class="distillation-step"><span>04</span><h3>成功跑通</h3><p>直到硬件结局、维护成本和记忆更新均满足任务成功。</p></div>
+      </div>
+      <div class="skill-loop"><span>失败证据回到下一次尝试</span><span aria-hidden="true">↻</span></div>
+
+      <div class="ladder-transition">
+        <div><span>05 / REMOVE LADDER</span><h3>拆除全部辅助 Ladder</h3><p>将生成阶段的辅助脚手架与最终成功轨迹分离，形成不依赖 Ladder 的派生训练视图。</p></div>
+        <div class="transition-mark" aria-hidden="true">↓</div>
+        <div><span>06 / SIMPLIFY TRACE</span><h3>化简成功 Trace</h3><p>保留硬件响应、任务需求、关键维护行动、实际结局、复测和记忆更新，化简重复搜索过程。</p></div>
+      </div>
+
+      <div class="pipeline-layers">
+        <article><span>G / GENERATION</span><h3>生成层</h3><p>前向硬件响应、反事实维护结果、记忆更新、失败证据、Skill 与最终成功轨迹。</p><strong>硬件证据与决策结局都是主干</strong></article>
+        <article><span>C / CURATION</span><h3>策展层</h3><p>去脚手架、轨迹化简、质量检查、去重去污染与可复放验证。</p><strong>保留能重建维护决策的经历</strong></article>
+        <article><span>E / EXPERIMENT</span><h3>实验层</h3><p>组织任务与数据组合，开展 Midtrain、本体健康四面板对照和泛化验证。</p><strong>从训练结果反哺维护任务</strong></article>
+      </div>
+
+      <div class="data-output">
+        <span>TARGET TRAINING SAMPLE</span>
+        <p>本体观测 + 任务需求 + 维护行动 + 复测与记忆更新</p>
+        <strong>HARDWARE + MEMORY → MIDTRAIN DATA</strong>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-title"><span class="red-square" aria-hidden="true"></span><strong>ROBOTICS—VLM</strong><p>DISCOVER · DISTILL · TRAIN · GENERALIZE</p></div>
+    <p class="footer-statement">长程本体健康，<br>硬件与记忆共同维护。</p>
+    <p class="footer-meta">PRIVATE RESEARCH PROJECT<br>暂未开放</p>
+  </footer>
+</body>
+</html>

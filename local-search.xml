@@ -4,6 +4,31 @@
   
   
   <entry>
+    <title>RoboticsVLM — 长程本体健康管理与维护</title>
+    <link href="/2026/12/01/robo-vlm-demo/"/>
+    <url>/2026/12/01/robo-vlm-demo/</url>
+    
+    <content type="html"><![CDATA[<p>RoboticsVLM 的顶层目标是<strong>长程本体健康管理与维护</strong>：让同一机器人在持续运行和任务切换中，同时管理硬件状态与关于自身的记忆，通过检查、维护、复测和选择性更新保持长期任务能力。</p><p><a href="/robo-vlm/">打开 RoboticsVLM Project Atlas</a></p><p>展示页包括：</p><ul><li>五个研究篇章、二十个具体节点组成的交互式研究路线图；</li><li>运行层与实验层分离的 DSH 通用操作平台；</li><li>硬件健康信念、信息获取、情境化维护决策和维护后记忆健康四类评测；</li><li>从反复尝试、失败生成 Skill，到拆除 Ladder、化简 Trace 和 Midtrain 的自蒸馏方案。</li></ul><p>页面呈现的是研究方案与系统结构，不代表模型选型、自蒸馏管线或真实 Isaac 闭环验证已经完成。研究仓库仍为私有，本页仅公开项目展示内容。</p><section class="post-related" aria-label="相关文章"><h2 class="post-related-title">相关文章</h2><ul class="post-related-list"><li><a href="/2026/09/27/photopeaks-demo/"><span class="post-related-date">2026-09-27</span><span class="post-related-name">PhotoPeaks — 从完整风格意图到可回放的参数化调色</span></a></li></ul></section><section class="post-share" aria-label="分享本文"><span class="post-share-label">分享：</span><button type="button" class="post-share-btn" data-share="twitter" aria-label="分享到 X">X</button><button type="button" class="post-share-btn" data-share="weibo" aria-label="分享到微博">微博</button><button type="button" class="post-share-btn" data-share="copy" aria-label="复制链接">复制链接</button></section>]]></content>
+    
+    
+    
+    <tags>
+      
+      <tag>科研</tag>
+      
+      <tag>机器人</tag>
+      
+      <tag>具身智能</tag>
+      
+      <tag>VLM</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>PhotoPeaks — 从完整风格意图到可回放的参数化调色</title>
     <link href="/2026/09/27/photopeaks-demo/"/>
     <url>/2026/09/27/photopeaks-demo/</url>
