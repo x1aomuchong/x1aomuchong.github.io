@@ -3,8 +3,8 @@
 
   const acts = [
     { title: "ACT I / 锁定本体健康缺口", short: "本体缺口" },
-    { title: "ACT II / 构建双状态评测", short: "双状态评测" },
-    { title: "ACT III / 基座与自蒸馏", short: "基座与蒸馏" },
+    { title: "ACT II / 构建三层评测", short: "三层评测" },
+    { title: "ACT III / 教师搜索与自蒸馏", short: "教师搜索" },
     { title: "ACT IV / 数据与训练", short: "数据与训练" },
     { title: "ACT V / 泛化与洞察", short: "泛化洞察" },
   ];
@@ -17,23 +17,23 @@
 
     { id: 5, label: "构建多 Episode 本体", act: 1, lane: 3, deps: [4], detail: "让硬件健康、标定状态、维护历史和记忆有效范围跨任务持续存在，普通任务切换不重置本体。" },
     { id: 6, label: "构建硬件记忆对照", act: 1, lane: 1, deps: [4], detail: "硬件侧配对瞬态、渐变和突发退化，记忆侧比较完整、压缩、过期和截断历史，以及维护后的选择性失效与复用。" },
-    { id: 7, label: "接入 DSH 与评分", act: 1, lane: 3.5, deps: [5], detail: "通过 DSH 让 Agent 读取公开观测、整理记忆并提交维护行动，由环境与独立评分确认硬件结果、成本和记忆更新。" },
+    { id: 7, label: "搭建三层 Harness", act: 1, lane: 3.5, deps: [5], detail: "运行层负责公开任务与动作执行，实验层负责私有故障、快照和分支，评测层独立重算任务、风险、成本与四个能力面板；Agent 不可见私有健康与运行中评分。" },
     { id: 8, label: "硬件健康开环诊断", act: 1, lane: 0.8, deps: [6], detail: "固定当前观测，比较不同历史下的下一公开响应和健康判断，测量模型能否区分瞬态异常与持续退化，而非只报健康类别。" },
     { id: 9, label: "需求维护闭环评测", act: 1, lane: 2.2, deps: [5, 6, 7], kind: "milestone", detail: "从指令与场景推断任务需求，比较继续、检查、标定和更换的真实结局；同时衡量有符号需求误差、regret 和维护后记忆更新。" },
 
-    { id: 10, label: "筛选开放 Midtrain 基座", act: 2, lane: 0, deps: [4, 9], detail: "依据开放权重、许可、视觉时序能力、长上下文和 Midtrain 适配性选择候选基座，不预设具体型号。" },
-    { id: 11, label: "定义退化维护场景", act: 2, lane: 2.5, deps: [8, 9], detail: "覆盖正常工作、瞬态扰动、渐变退化、突发退化、不同任务需求和记忆条件，并由环境定义硬件与记忆共同的成功判据。" },
-    { id: 12, label: "归档维护失败证据", act: 2, lane: 3.5, deps: [11], detail: "保存需求误判、漏检或过度检查、维护时机错误、硬件复测失败和旧记忆误用的完整证据。" },
-    { id: 13, label: "生成本体维护 Skill", act: 2, lane: 4, deps: [12], detail: "让 Agent 把失败经验提炼为硬件诊断、需求推断、检查选择、维护决策或记忆更新 Skill，减少下一次重复错误。" },
-    { id: 14, label: "重试完成维护复测", act: 2, lane: 3.2, deps: [13], kind: "milestone", detail: "携带更新后的 Skill 反复尝试，直到环境确认硬件结局、维护成本、复测结果和记忆更新均满足成功判据。" },
-    { id: 15, label: "拆除 Ladder 化简 Trace", act: 2, lane: 2.2, deps: [14], detail: "将辅助 Ladder 与成功经历分离，在派生视图中保留前向硬件响应、任务需求、反事实维护结局、复测和记忆更新。" },
+    { id: 10, label: "适配 Qwen4 多模态基座", act: 2, lane: 0, deps: [4, 9], detail: "围绕当前 Qwen4-35B-A3B 基座验证官方处理器、文本与图像编码、监督范围和训练数据批次；真实多模态推理与训练收益仍需独立验收。" },
+    { id: 11, label: "定义长程维护场景", act: 2, lane: 2.5, deps: [8, 9], detail: "覆盖硬件退化、任务需求、工具调用和记忆更新同时发生的长程任务，并由环境定义硬件与记忆共同的成功判据。" },
+    { id: 12, label: "归档操作失败证据", act: 2, lane: 3.5, deps: [11], detail: "保存需求误判、工具参数或顺序错误、维护时机错误、硬件复测失败和旧记忆误用的完整公开证据。" },
+    { id: 13, label: "教师搜索生成 Skill", act: 2, lane: 4, deps: [12], detail: "教师把失败经验提炼为可复用 Skill，并借助 Skill Ladder 与搜索控制器提高下一次操作选择和局部回退的效率。" },
+    { id: 14, label: "主干搜索完成复测", act: 2, lane: 3.2, deps: [13], kind: "milestone", detail: "教师优先推进有希望的主干，只在有价值的位置局部回退；恢复物理、Agent 记忆和工具状态，直到任务、成本、复测与记忆更新通过验收。" },
+    { id: 15, label: "撤梯化简操作轨迹", act: 2, lane: 2.2, deps: [14], detail: "将辅助 Ladder 与成功经历分离，化简重复搜索，保留机器人动作、工具调用、记忆更新及真实反馈组成的最终操作序列。" },
 
-    { id: 16, label: "策展本体健康训练视图", act: 3, lane: 1.2, deps: [15], detail: "同时组织硬件健康证据与反事实维护结果，检查成功有效性、去重去污染和重试身份族隔离，形成模型可消费的训练视图。" },
-    { id: 17, label: "基座对照 Midtrain", act: 3, lane: 1.2, deps: [9, 10, 16], kind: "milestone", detail: "在同一开放基座上比较原始模型与本体健康自蒸馏数据 Midtrain，固定任务和评测协议以隔离数据作用。" },
+    { id: 16, label: "审计自蒸馏训练视图", act: 3, lane: 1.2, deps: [15], detail: "独立核对操作轨迹与真实证据，按独立任务经历划分数据，检查去重去污染、隐藏信息和重试身份族隔离，形成无 Ladder 的训练视图。" },
+    { id: 17, label: "基座对照 Midtrain", act: 3, lane: 1.2, deps: [9, 10, 16], kind: "milestone", detail: "在同一 Qwen4 基座上比较原始模型与教师搜索自蒸馏数据 Midtrain，固定提示词、工具、预算和初始记忆，只允许模型权重变化。" },
 
     { id: 18, label: "硬件记忆双重复核", act: 4, lane: 1, deps: [17], detail: "分别复核硬件健康信念、信息获取、情境化维护决策和维护后记忆，并比较长期任务结局、风险、成本与 regret。" },
     { id: 19, label: "未触碰本体任务泛化", act: 4, lane: 3.4, deps: [17], detail: "在未触碰退化模式、任务需求、记忆条件和外部 Benchmark 上检查经验是否转化为可迁移的长期维护能力。" },
-    { id: 20, label: "冻结本体维护洞察", act: 4, lane: 2.2, deps: [18, 19], kind: "end", detail: "判断哪些硬件证据、任务需求、维护结果和记忆更新数据真正带来提升，并冻结可复现的模型、数据与研究方法。" },
+    { id: 20, label: "冻结本体维护洞察", act: 4, lane: 2.2, deps: [18, 19], kind: "end", detail: "判断哪些教师搜索轨迹、工具调用、维护结果和记忆更新数据真正带来提升，并冻结可复现的模型、数据与研究方法。" },
   ];
 
   const mainPath = [1, 3, 4, 6, 9, 11, 12, 13, 14, 15, 16, 17, 18, 20];
@@ -47,12 +47,12 @@
   if (!svg || !minimap || !actNavigation || !scroller || !resetButton) return;
 
   const namespace = "http://www.w3.org/2000/svg";
-  const nodeWidth = 174;
-  const nodeHeight = 66;
-  const rankStride = 214;
-  const laneStride = 112;
-  const startX = 56;
-  const startY = 108;
+  const nodeWidth = 180;
+  const nodeHeight = 72;
+  const rankStride = 220;
+  const laneStride = 106;
+  const startX = 44;
+  const startY = 110;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const descendants = new Map(nodes.map((node) => [node.id, []]));
   nodes.forEach((node) => node.deps.forEach((dependency) => descendants.get(dependency).push(node.id)));
@@ -61,8 +61,9 @@
     node.rank = node.deps.length === 0 ? 0 : Math.max(...node.deps.map((dependency) => nodeById.get(dependency).rank)) + 1;
   });
 
+  const maxLane = Math.max(...nodes.map((node) => node.lane));
   const graphWidth = startX * 2 + nodeWidth + rankStride * Math.max(...nodes.map((node) => node.rank));
-  const graphHeight = 680;
+  const graphHeight = startY + maxLane * laneStride + nodeHeight + 44;
   const createElement = (name, attributes = {}, text = "") => {
     const element = document.createElementNS(namespace, name);
     Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, String(value)));
@@ -97,9 +98,9 @@
     const actNodes = nodes.filter((node) => node.act === actIndex);
     const minX = Math.min(...actNodes.map((node) => position(node).x));
     const maxX = Math.max(...actNodes.map((node) => position(node).x)) + nodeWidth;
-    actLayer.append(createElement("text", { x: minX, y: 25, class: "dag-act-title" }, act.title));
-    actLayer.append(createElement("text", { x: maxX, y: 25, class: "dag-act-count", "text-anchor": "end" }, `${actNodes.length} NODES`));
-    actLayer.append(createElement("line", { x1: minX, y1: 45, x2: maxX, y2: 45, class: "dag-act-rule" }));
+    actLayer.append(createElement("text", { x: minX, y: 30, class: "dag-act-title" }, act.title));
+    actLayer.append(createElement("text", { x: maxX, y: 30, class: "dag-act-count", "text-anchor": "end" }, `${actNodes.length} NODES`));
+    actLayer.append(createElement("line", { x1: minX, y1: 46, x2: maxX, y2: 46, class: "dag-act-rule" }));
   });
   svg.append(actLayer);
 
@@ -114,7 +115,10 @@
       const rankGap = node.rank - parent.rank;
       let path;
       if (rankGap > 1) {
-        const channelY = 62 + ((dependency + node.id) % 3) * 10;
+        const nodeTop = to.y - nodeHeight / 2;
+        const channelY = nodeTop - 9 - ((dependency + node.id) % 2) * 10 < startY
+          ? to.y + nodeHeight / 2 + 9 + ((dependency + node.id) % 2) * 10
+          : nodeTop - 9 - ((dependency + node.id) % 2) * 10;
         path = `M ${from.x} ${from.y} H ${from.x + 16} V ${channelY} H ${to.x - 16} V ${to.y} H ${to.x}`;
       } else {
         const middleX = (from.x + to.x) / 2;
@@ -136,6 +140,46 @@
   accessibleList.id = "roadmap-text-equivalent";
   const nodeElements = new Map();
 
+  const measureContext = document.createElement("canvas").getContext("2d");
+  const measureText = (text) => {
+    measureContext.font = `700 12px ${getComputedStyle(document.body).fontFamily}`;
+    return measureContext.measureText(text).width;
+  };
+  const labelWidth = nodeWidth - 26;
+
+  const tokenize = (label) => {
+    const tokens = [];
+    let buffer = "";
+    for (const character of label) {
+      const isCjk = /[⺀-鿿＀-￯　-〿]/.test(character);
+      if (character === " " || isCjk) {
+        if (buffer) { tokens.push(buffer); buffer = ""; }
+        tokens.push(character);
+      } else {
+        buffer += character;
+      }
+    }
+    if (buffer) tokens.push(buffer);
+    return tokens;
+  };
+
+  const wrapLabel = (label) => {
+    const tokens = tokenize(label);
+    const lines = [];
+    let line = "";
+    tokens.forEach((token) => {
+      const candidate = line + token;
+      if (line.trim() && measureText(candidate.trim()) > labelWidth) {
+        lines.push(line.trim());
+        line = token === " " ? "" : token;
+      } else {
+        line = candidate;
+      }
+    });
+    if (line.trim()) lines.push(line.trim());
+    return lines.length ? lines : [label];
+  };
+
   nodes.forEach((node) => {
     const point = position(node);
     const classes = ["dag-node", `dag-node-${node.kind || "standard"}`];
@@ -149,13 +193,15 @@
     });
     group.append(createElement("title", {}, `${String(node.id).padStart(2, "0")} / ${acts[node.act].title} / ${node.label}`));
     group.append(createElement("rect", { x: point.x, y: point.y, width: nodeWidth, height: nodeHeight, class: "dag-node-box" }));
-    group.append(createElement("text", { x: point.x + 11, y: point.y + 16, class: "dag-node-number" }, String(node.id).padStart(2, "0")));
-    const characters = Array.from(node.label);
-    const lines = characters.length > 10
-      ? [characters.slice(0, Math.ceil(characters.length / 2)).join(""), characters.slice(Math.ceil(characters.length / 2)).join("")]
-      : [node.label];
-    const text = createElement("text", { x: point.x + nodeWidth / 2, y: point.y + (lines.length === 1 ? 42 : 34), class: "dag-node-label" });
-    lines.forEach((line, index) => text.append(createElement("tspan", { x: point.x + nodeWidth / 2, dy: index === 0 ? 0 : 17 }, line)));
+    group.append(createElement("text", { x: point.x + 12, y: point.y + 17, class: "dag-node-number" }, String(node.id).padStart(2, "0")));
+    const lines = wrapLabel(node.label).slice(0, 3);
+    const lineHeight = 15;
+    const centerY = point.y + nodeHeight / 2 + (lines.length > 1 ? 4 : 5);
+    const firstY = centerY - ((lines.length - 1) * lineHeight) / 2;
+    const text = createElement("text", { x: point.x + nodeWidth / 2, y: firstY, class: "dag-node-label" });
+    lines.forEach((line, index) => {
+      text.append(createElement("tspan", { x: point.x + nodeWidth / 2, dy: index === 0 ? 0 : lineHeight }, line));
+    });
     group.append(text);
     svg.append(group);
     nodeElements.set(node.id, group);
@@ -166,7 +212,7 @@
     accessibleList.append(listItem);
   });
 
-  const viewport = createElement("rect", { id: "mini-viewport", y: 82, height: 545 });
+  const viewport = createElement("rect", { id: "mini-viewport", y: 0, height: graphHeight });
   minimap.append(viewport);
   svg.setAttribute("aria-describedby", "roadmap-text-equivalent");
   svg.after(accessibleList);

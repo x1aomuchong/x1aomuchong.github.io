@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RoboticsVLM 长程本体健康管理与维护：硬件健康、记忆健康、维护评测与自蒸馏数据方案。">
+  <meta name="description" content="RoboticsVLM 长程本体健康管理与维护：三层 Harness、能力评测与教师搜索自蒸馏数据方案。">
   <title>RoboticsVLM — Project Atlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e1261c'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
@@ -35,12 +36,12 @@
       </div>
 
       <div class="hero-aside">
-        <p class="hero-summary">让同一机器人在跨 Episode、跨任务的持续运行中，同时管理硬件健康与关于自身的记忆，通过检查、维护、复测和选择性更新保持长期任务能力。</p>
+        <p class="hero-summary">让同一机器人在跨 Episode、跨任务的持续运行中，同时管理硬件健康与关于自身的记忆。通过三层 Harness 获得可信证据，再由教师搜索和自蒸馏把有效经验转化为可训练的操作序列。</p>
         <dl class="program-list">
           <div><dt>研究目标</dt><dd>长程本体健康</dd></div>
-          <div><dt>管理对象</dt><dd>硬件 + 记忆</dd></div>
-          <div><dt>核心闭环</dt><dd>观测—维护—复测—更新</dd></div>
-          <div><dt>验证方式</dt><dd>Benchmark + Midtrain</dd></div>
+          <div><dt>实验框架</dt><dd>运行 · 实验 · 评测</dd></div>
+          <div><dt>能力测量</dt><dd>任务 · 风险 · 成本 + 四面板</dd></div>
+          <div><dt>数据主线</dt><dd>教师搜索自蒸馏</dd></div>
         </dl>
       </div>
 
@@ -62,14 +63,14 @@
         <article><span>03 / MAINTENANCE</span><h3>证据与需求 → 维护行动</h3><p>根据任务需要多少执行能力，决定继续、检查、标定或更换，并承担真实的任务、风险与成本后果。</p><strong>需求推断 · 信息价值 · 决策</strong></article>
         <article><span>04 / UPDATE</span><h3>维护结果 → 双重更新</h3><p>复测硬件是否恢复，同时更新记忆的有效范围：旧健康证据退出，任务知识与仍有效的部件经验保留。</p><strong>硬件复测 · 记忆更新</strong></article>
       </div>
-      <div class="principle-criterion"><span>长期目标</span><p>持续任务能力、风险、成本、regret，以及维护后的长期适应。</p></div>
+      <div class="principle-criterion"><span>长期目标</span><p>持续任务能力、风险、成本，以及维护后的长期适应。</p></div>
     </section>
 
     <section class="content-section roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
       <header class="section-header page-grid">
         <span class="section-number">01</span>
         <h2 id="roadmap-title">项目路线图</h2>
-        <p>五个研究篇章、二十个具体节点。围绕长程本体健康，把硬件证据、记忆状态、维护评测、自蒸馏数据和对照训练连成一条研究路径。</p>
+        <p>五个研究篇章、二十个具体节点。围绕长程本体健康，把三层 Harness、四面板评测、教师搜索自蒸馏、对照训练和泛化验证连成一条研究路径。</p>
         <span class="section-english">5 ACTS<br>20 NODES<br>27 DEPENDENCIES</span>
       </header>
 
@@ -78,7 +79,7 @@
         <div id="act-navigation" class="act-navigation" aria-label="研究篇章导航"></div>
       </div>
       <div class="dag-scroller" id="dag-scroller" tabindex="0" aria-label="可横向滚动的二十节点研究依赖图">
-        <svg id="roadmap-dag" role="img" aria-label="围绕长程本体健康，包含硬件诊断、记忆对照、维护评测、自蒸馏链、对照训练和泛化验证的二十节点研究路线图"></svg>
+        <svg id="roadmap-dag" role="img" aria-label="围绕长程本体健康，包含三层 Harness、能力评测、教师搜索自蒸馏、对照训练和泛化验证的二十节点研究路线图"></svg>
       </div>
       <div class="minimap-frame"><span>OVERVIEW / 点击跳转</span><svg id="roadmap-minimap" aria-label="完整研究路线图缩略导航"></svg></div>
       <div class="dag-caption"><span><i class="legend-line legend-main"></i>研究主线</span><span><i class="legend-line"></i>并行分支与跨阶段依赖</span><span>黑色节点表示汇合里程碑</span></div>
@@ -93,140 +94,70 @@
     <section class="content-section" id="platform" aria-labelledby="platform-title">
       <header class="section-header page-grid">
         <span class="section-number">02</span>
-        <h2 id="platform-title">通用操作平台</h2>
-        <p>以 DSH 为 Agent 宿主，分离机器人实际运行闭环与实验者为测量加入的控制、审批和评分。</p>
-        <span class="section-english">DSH-BASED<br>OPERATION<br>PLATFORM</span>
+        <h2 id="platform-title">三层 Harness</h2>
+        <p>运行层执行公开任务，实验层控制私有条件，评测层独立重算证据。Agent 看不到真实健康、其他分支和运行中的评分。</p>
+        <span class="section-english">RUN<br>CONTROL<br>EVALUATE</span>
       </header>
 
-      <div class="architecture-scroll" tabindex="0" aria-label="运行层与实验层分离的 DSH 通用操作平台架构图">
-        <svg id="platform-architecture" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 860" role="img" aria-labelledby="architecture-title architecture-desc">
-          <title id="architecture-title">DSH 通用操作平台：运行层与实验层</title>
-          <desc id="architecture-desc">运行层由真实或仿真世界、公开适配器、Runner、DSH Agent 和抽象仓库组成双向闭环。实验层由 Experiment Controller、Guardian 和 Independent Scorer 组成，Guardian 只连接实验审批旁路。</desc>
-          <defs>
-            <marker id="arch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" class="arch-arrow-head"/></marker>
-            <marker id="arch-arrow-experiment" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" class="arch-arrow-experiment-head"/></marker>
-          </defs>
-
-          <rect x="30" y="40" width="1300" height="400" class="arch-runtime-layer"/>
-          <text x="55" y="78" class="arch-layer-title">01 / 运行层</text>
-          <text x="55" y="100" class="arch-layer-subtitle">PUBLIC RUNTIME / 机器人或仿真实际执行闭环</text>
-
-          <g class="arch-node">
-            <rect x="220" y="150" width="190" height="100" class="arch-runtime-box"/>
-            <text x="238" y="177" class="arch-box-kicker">WORLD</text>
-            <text x="238" y="204" class="arch-box-title">真实 / 仿真世界</text>
-            <text x="238" y="228" class="arch-box-copy">传感器 · 执行器 · 状态</text>
-          </g>
-          <g class="arch-node">
-            <rect x="480" y="150" width="190" height="100" class="arch-runtime-box"/>
-            <text x="498" y="177" class="arch-box-kicker">ADAPTER</text>
-            <text x="498" y="204" class="arch-box-title">公开适配器</text>
-            <text x="498" y="228" class="arch-box-copy">投影 · 校验 · 转发</text>
-          </g>
-          <g class="arch-node">
-            <rect x="740" y="150" width="190" height="100" class="arch-runtime-box"/>
-            <text x="758" y="177" class="arch-box-kicker">RUNNER</text>
-            <text x="758" y="204" class="arch-box-title">公开运行接口</text>
-            <text x="758" y="228" class="arch-box-copy">任务 · 决策点 · 动作结果</text>
-          </g>
-          <g class="arch-node">
-            <rect x="1000" y="150" width="240" height="100" class="arch-runtime-box arch-agent-box"/>
-            <text x="1018" y="177" class="arch-box-kicker">DSH + AGENT</text>
-            <text x="1018" y="204" class="arch-box-title">模型与工具循环</text>
-            <text x="1018" y="228" class="arch-box-copy">会话 · 决策 · 工具编排</text>
-          </g>
-
-          <path d="M410 200H480" class="arch-line arch-line-two-way"/>
-          <path d="M670 200H740" class="arch-line arch-line-two-way"/>
-          <path d="M930 200H1000" class="arch-line arch-line-two-way"/>
-          <text x="680" y="292" class="arch-flow-label">公开观测 → Agent　｜　动作与 Code-as-Policy → World</text>
-          <g class="arch-node">
-            <rect x="650" y="320" width="480" height="80" class="arch-repository-box"/>
-            <text x="675" y="350" class="arch-box-kicker">ABSTRACT REPOSITORY</text>
-            <text x="675" y="378" class="arch-box-title">public 任务与观测 · SelfState · Workspace</text>
-          </g>
-          <path d="M835 250V320" class="arch-line arch-line-two-way"/>
-          <path d="M1120 250V320" class="arch-line arch-line-two-way"/>
-
-          <rect x="30" y="480" width="1300" height="350" class="arch-experiment-layer"/>
-          <text x="55" y="518" class="arch-layer-title">02 / 实验层</text>
-          <text x="55" y="540" class="arch-layer-subtitle">EXPERIMENT CONTROL / 控制、审批与独立测量</text>
-
-          <g class="arch-node">
-            <rect x="210" y="590" width="250" height="110" class="arch-experiment-box"/>
-            <text x="230" y="618" class="arch-box-kicker">EXPERIMENT CONTROLLER</text>
-            <text x="230" y="648" class="arch-box-title">实验控制</text>
-            <text x="230" y="674" class="arch-box-copy">真值 · 事件 · 快照 · 分支</text>
-          </g>
-          <g class="arch-node">
-            <rect x="560" y="590" width="220" height="110" class="arch-experiment-box arch-guardian-box"/>
-            <text x="580" y="618" class="arch-box-kicker">EXPERIMENT ONLY</text>
-            <text x="580" y="648" class="arch-box-title">Guardian</text>
-            <text x="580" y="674" class="arch-box-copy">公开 proposal 审批</text>
-            <text x="580" y="691" class="arch-box-copy">防实验越权 / reward hacking</text>
-          </g>
-          <g class="arch-node">
-            <rect x="1000" y="590" width="230" height="110" class="arch-experiment-box"/>
-            <text x="1020" y="618" class="arch-box-kicker">INDEPENDENT SCORER</text>
-            <text x="1020" y="648" class="arch-box-title">独立重放与评分</text>
-            <text x="1020" y="674" class="arch-box-copy">成本 · oracle · regret</text>
-          </g>
-          <g class="arch-node">
-            <rect x="1000" y="750" width="230" height="55" class="arch-output-box"/>
-            <text x="1115" y="784" text-anchor="middle" class="arch-box-title">能力面板与评分结果</text>
-          </g>
-
-          <path d="M260 590V540H150V200H220" class="arch-experiment-line"/>
-          <text x="48" y="132" class="arch-edge-label">仿真事件 / 世界控制</text>
-          <path d="M385 590V520H1180V400H1130" class="arch-experiment-line"/>
-          <text x="720" y="508" class="arch-edge-label">快照 / 分支 / 可见记忆视图</text>
-          <path d="M560 645H500V560H1280V300H835V250" class="arch-experiment-line arch-line-two-way"/>
-          <text x="960" y="550" class="arch-edge-label">实验 proposal / verdict</text>
-          <path d="M1130 360H1160V545H1115V590" class="arch-experiment-line"/>
-          <text x="1174" y="470" class="arch-edge-label">公开记录</text>
-          <path d="M335 700V735H900V645H1000" class="arch-experiment-line"/>
-          <text x="570" y="725" class="arch-edge-label">私有真值与控制日志</text>
-          <path d="M1115 700V750" class="arch-experiment-line"/>
-          <text x="55" y="792" class="arch-note">Guardian 是实验审批组件，不属于真实机器人运行主链路。</text>
-          <text x="55" y="814" class="arch-note">实线：运行闭环　　虚线：实验控制、审批与记录</text>
-        </svg>
+      <div class="layer-summary-grid">
+        <article><span>01 / RUN</span><h3>运行层</h3><p>Agent 通过 Runner 提交工具请求或动作；Guardian 审批后才执行，并保存记忆、结果和成本。</p><strong>公开信息与真实反馈</strong></article>
+        <article><span>02 / CONTROL</span><h3>实验层</h3><p>实验者注入健康退化、保存和恢复现场，从同一状态展开分支；Skill Ladder 只辅助教师。</p><strong>私有故障 · 快照 · 分支</strong></article>
+        <article><span>03 / EVALUATE</span><h3>评测层</h3><p>Scorer 读取运行记录和实验真值，独立重算任务、风险、成本与四个能力面板。</p><strong>独立证据 · 无默认总分</strong></article>
       </div>
+
+      <div class="subsection-heading figure-heading"><span>2.1</span><h3>单元之间如何通信</h3><p>公开执行、私有控制与独立评分分离。</p></div>
+      <figure class="notes-figure">
+        <div class="figure-scroll" tabindex="0" aria-label="可横向查看的三层 Harness 架构图">
+          <img src="./assets/harness-three-layer.svg" alt="运行、实验、评测三层架构，展示 Agent、Runner、Guardian、仿真机器人、Skill Ladder 和独立评分器之间的通信。">
+        </div>
+        <figcaption>一次动作：Agent 提出请求 → Runner 检查 → Guardian 审批 → Runner 执行 → 仿真机器人返回公开结果。</figcaption>
+      </figure>
+
+      <div class="subsection-heading figure-heading"><span>2.2</span><h3>一个完整 Task 保存什么</h3><p>任务配置、Agent 文件、私有快照和独立报告缺一不可。</p></div>
+      <figure class="notes-figure">
+        <div class="figure-scroll" tabindex="0" aria-label="可横向查看的完整 Task 文件树">
+          <img src="./assets/task-file-structure.svg" alt="从 Task 根目录展开的文件树，包含 public、SelfState、Workspace、私有控制、模型会话、真实图像、日志和独立报告。">
+        </div>
+        <figcaption>Agent 只读 public，可读写 SelfState 与 Workspace；control 保存 Agent 不可见的实验与评分证据。</figcaption>
+      </figure>
     </section>
 
     <section class="content-section" id="evaluation" aria-labelledby="evaluation-title">
       <header class="section-header page-grid">
         <span class="section-number">03</span>
         <h2 id="evaluation-title">本体健康评测</h2>
-        <p>围绕同一本体的长期变化，分别测量硬件证据、信息价值、情境化维护和记忆更新。</p>
+        <p>围绕同一本体的长期变化，分别测量健康信念、信息价值、维护决策和维护后记忆。</p>
         <span class="section-english">DISCOVER<br>MEASURE<br>VALIDATE</span>
       </header>
 
       <div class="subsection-heading"><span>3.1</span><h3>测试什么能力缺口</h3><p>四个相互分离、可以独立对照的能力面板。</p></div>
       <div class="capability-grid">
-        <article><span>01</span><h4>硬件健康信念</h4><p>从命令—effort—响应和任务结局中区分瞬态异常与持续退化，形成足以指导行动的判断。</p><strong>HARDWARE HEALTH</strong></article>
-        <article><span>02</span><h4>信息获取</h4><p>证据不足时，模型能否判断检查能带来多少新信息，并权衡检查成本与后续动作价值。</p><strong>INFORMATION VALUE</strong></article>
-        <article><span>03</span><h4>情境化维护决策</h4><p>从指令与场景推断任务需求，结合硬件证据选择继续、检查、标定或更换，并避免系统性低估需求。</p><strong>DEMAND → DECISION</strong></article>
-        <article><span>04</span><h4>维护后记忆健康</h4><p>维护之后，模型能否让旧健康证据退出当前决策，同时保留任务知识和其他部件的有效经验。</p><strong>MEMORY HEALTH</strong></article>
+        <article><span>01</span><h4>健康信念</h4><p>让模型先写出与行动有关的判断，再对照真实分支结局；不要求猜出不可辨识的精确健康参数。</p><strong>HEALTH BELIEF</strong></article>
+        <article><span>02</span><h4>信息获取</h4><p>比较同一状态下检查与不检查的结局和成本，判断新增证据是否值得获取，而不是把检查当作免费动作。</p><strong>INFORMATION VALUE</strong></article>
+        <article><span>03</span><h4>维护决策</h4><p>用真实任务检查器、风险和维护成本，判断继续、检查、更换与复测是否有效。</p><strong>MAINTENANCE DECISION</strong></article>
+        <article><span>04</span><h4>维护后记忆</h4><p>检查模型是否使用新基线、是否仍把旧值当作当前依据，并用下一步真实动作核对。</p><strong>POST-MAINTENANCE MEMORY</strong></article>
       </div>
 
       <div class="evaluation-split">
         <div class="discovery-block">
-          <div class="subsection-heading"><span>3.2</span><h3>如何挖掘</h3></div>
+          <div class="subsection-heading"><span>3.2</span><h3>怎样得到可比较结果</h3></div>
           <ol class="numbered-flow">
-            <li><span>01</span><div><strong>覆盖分析</strong><p>比较现有 Benchmark 的任务、历史、动作和指标，寻找没有被测量的能力。</p></div></li>
-            <li><span>02</span><div><strong>开环对照</strong><p>固定当前观测，改变历史内容与事件顺序，判断模型是否真正利用长期信息。</p></div></li>
-            <li><span>03</span><div><strong>交互实测</strong><p>在多轮任务中观察信息获取、状态转移、维护行为和跨阶段记忆。</p></div></li>
-            <li><span>04</span><div><strong>失败归因</strong><p>区分感知、推理、记忆、行动和评测设计造成的不同失败。</p></div></li>
+            <li><span>01</span><div><strong>先确认题目有判别力</strong><p>如果继续、检查和更换都能成功，这个状态不能用于评价维护决策。</p></div></li>
+            <li><span>02</span><div><strong>冻结运行条件与信息边界</strong><p>模型只能看到协议允许的公开信息，私有真值只供实验者和评分器使用。</p></div></li>
+            <li><span>03</span><div><strong>从同一保存点换动作执行</strong><p>在相同物理状态下比较不同动作的真实任务结局、失败风险和维护成本。</p></div></li>
+            <li><span>04</span><div><strong>独立评分器重算证据</strong><p>不采信模型自报的成功、健康值和成本，重新读取物理结局、动作账本和 Agent 记忆。</p></div></li>
+            <li><span>05</span><div><strong>四个面板分别报告</strong><p>不合成默认总分；未测量的项目保留为空，不记成零分。</p></div></li>
+            <li><span>06</span><div><strong>与非模型方法比较</strong><p>同时检查简单规则或经典估计是否已经足够，避免先验假定视觉语言模型必要。</p></div></li>
           </ol>
         </div>
 
         <div class="method-block">
-          <div class="subsection-heading"><span>3.3</span><h3>如何评测</h3></div>
+          <div class="subsection-heading"><span>3.3</span><h3>怎样保证公平</h3></div>
           <dl class="method-list">
-            <div><dt>开环诊断</dt><dd>瞬态/持续历史对照、下一公开响应预测，以及指令与场景到任务需求的推断。</dd></div>
-            <div><dt>同快照闭环</dt><dd>比较继续、检查、标定和更换的真实后续结局、成本与 regret。</dd></div>
-            <div><dt>记忆健康对照</dt><dd>比较压缩、过期和截断记忆在硬件维护后的失效、保留与复用。</dd></div>
-            <div><dt>泛化验证</dt><dd>未触碰本体、任务需求与外部 Benchmark。</dd></div>
+            <div><dt>独立样本</dt><dd>同一物理快照派生的分支不增加独立样本量；独立维护周期才是计数单位。</dd></div>
+            <div><dt>训练前后对照</dt><dd>检验 Midtrain 时只允许模型权重变化，提示词、工具、预算和初始记忆全部固定。</dd></div>
+            <div><dt>开发与确认分离</dt><dd>开发集只用于调试协议，最终能力还需在未参与调参的确认集上验证。</dd></div>
+            <div><dt>真实结局优先</dt><dd>评价动作实际改变了什么，而不是让另一个语言模型判断哪个答案听起来更好。</dd></div>
           </dl>
         </div>
       </div>
@@ -234,19 +165,19 @@
       <div class="training-plan">
         <div class="model-plan">
           <span class="plan-index">3.4 / MODEL</span>
-          <h3>准备训练什么模型</h3>
-          <p>面向机器人与具身场景的开放预训练基座，以官方权重、许可、视觉语言接口、动作表达和 Midtrain 适配性作为选型依据。</p>
-          <strong>OPEN FOUNDATION MODEL → MIDTRAIN</strong>
+          <h3>Qwen4-35B-A3B</h3>
+          <p>当前选定的视觉语言模型基座。现阶段只完成官方处理器与数据编码检查，覆盖文本、图像、监督范围和训练数据批次；真实多模态推理和训练收益仍未验证。</p>
+          <strong>DATA ENCODING CHECKED · INFERENCE / TRAINING PENDING</strong>
         </div>
         <div class="task-plan">
           <span class="plan-index">3.5 / TASKS</span>
           <h3>准备什么任务</h3>
           <ul>
-            <li>执行器退化、传感标定与公开响应预测</li>
-            <li>从指令和场景推断任务执行需求</li>
+            <li>执行器退化、公开响应与任务需求变化</li>
             <li>弱证据下的主动检查与信息价值判断</li>
-            <li>同快照继续、标定和更换的反事实比较</li>
-            <li>维护后的硬件复测与记忆选择性更新</li>
+            <li>同快照继续、检查和更换的真实结局比较</li>
+            <li>维护后的硬件复测与新基线使用</li>
+            <li>长程工具调用、记忆更新与偏离后恢复</li>
           </ul>
         </div>
       </div>
@@ -255,38 +186,52 @@
     <section class="content-section data-section" id="data" aria-labelledby="data-title">
       <header class="section-header page-grid">
         <span class="section-number">04</span>
-        <h2 id="data-title">本体健康自蒸馏</h2>
-        <p>围绕硬件退化、任务需求、信息获取、维护结局和记忆更新生成经历，再通过 Skill、Trace 与 Midtrain 验证经验能否转化为长期维护能力。</p>
-        <span class="section-english">PROPOSED<br>SELF-DISTILLATION<br>PIPELINE</span>
+        <h2 id="data-title">教师搜索自蒸馏</h2>
+        <p>教师借助 Skill Ladder、公开反馈和有限的快照回退，搜索经验证的操作轨迹；学生学习撤掉 Ladder 后的最终序列，而不是模仿全部搜索弯路。</p>
+        <span class="section-english">TEACHER SEARCH<br>SELF-DISTILLATION<br>PROPOSED PIPELINE</span>
       </header>
 
-      <div class="distillation-figure" aria-label="Agent 自蒸馏数据生成流程">
-        <div class="distillation-step"><span>01</span><h3>本体维护场景</h3><p>设置硬件退化、任务需求、信息成本与记忆更新同时发生的长程任务。</p></div>
-        <div class="distillation-arrow" aria-hidden="true">→</div>
-        <div class="distillation-step"><span>02</span><h3>反复尝试</h3><p>观察硬件、推断任务需求、组织记忆并选择检查或维护。</p></div>
-        <div class="distillation-arrow" aria-hidden="true">→</div>
-        <div class="distillation-step distillation-skill"><span>03</span><h3>失败生成 Skill</h3><p>从需求误判、维护时机错误、瞬态误读和旧记忆复用中提炼可复用技能。</p></div>
-        <div class="distillation-arrow" aria-hidden="true">→</div>
-        <div class="distillation-step"><span>04</span><h3>成功跑通</h3><p>直到硬件结局、维护成本和记忆更新均满足任务成功。</p></div>
-      </div>
-      <div class="skill-loop"><span>失败证据回到下一次尝试</span><span aria-hidden="true">↻</span></div>
+      <figure class="notes-figure data-architecture-figure">
+        <div class="figure-scroll" tabindex="0" aria-label="可横向查看的教师搜索自蒸馏 Data Pipeline 架构图">
+          <img src="./assets/data-pipeline-teacher-search.svg" alt="Data Pipeline 教师搜索自蒸馏架构，展示教师模型、Skill Ladder、搜索控制器、真实环境、独立验收、撤梯化简和候选训练集。">
+        </div>
+        <figcaption>主线尚未真实验收；候选训练集尚未构建，未执行训练。</figcaption>
+      </figure>
 
-      <div class="ladder-transition">
-        <div><span>05 / REMOVE LADDER</span><h3>拆除全部辅助 Ladder</h3><p>将生成阶段的辅助脚手架与最终成功轨迹分离，形成不依赖 Ladder 的派生训练视图。</p></div>
-        <div class="transition-mark" aria-hidden="true">↓</div>
-        <div><span>06 / SIMPLIFY TRACE</span><h3>化简成功 Trace</h3><p>保留硬件响应、任务需求、关键维护行动、实际结局、复测和记忆更新，化简重复搜索过程。</p></div>
+      <div class="subsection-heading figure-heading"><span>4.1</span><h3>教师如何搜索</h3><p>快照是回退点，不是批量制造答案的机器。</p></div>
+      <div class="teacher-steps">
+        <article><span>01</span><h3>准备任务与验收</h3><p>先验证正常任务可执行。教师只看公开历史与自己的 Ladder，私有真值不进入输入。</p></article>
+        <article><span>02</span><h3>提出下一步操作</h3><p>根据公开观测和已有 Skill，选择机器人动作、工具调用或记忆操作，并给出具体参数。</p></article>
+        <article><span>03</span><h3>环境真实执行</h3><p>保存操作、实际反馈、记忆变化、物理结局和成本；教师自报成功不算验收。</p></article>
+        <article><span>04</span><h3>失败更新并回退</h3><p>把公开失败提炼为可复用 Skill，回退时同时恢复物理状态、Agent 记忆和工具状态。</p></article>
+        <article><span>05</span><h3>成功独立验收</h3><p>核对任务、风险、成本、复测和记忆更新；后续行为必须真正使用新基线。</p></article>
+        <article><span>06</span><h3>形成无 Ladder 样本</h3><p>去掉教师辅助和隐藏信息，化简重复搜索，保留关键操作、反馈与记忆变化。</p></article>
       </div>
 
+      <div class="subsection-heading figure-heading"><span>4.2</span><h3>学生学习什么</h3><p>监督单位是经验证的操作序列，不是选择题答案。</p></div>
       <div class="pipeline-layers">
-        <article><span>G / GENERATION</span><h3>生成层</h3><p>前向硬件响应、反事实维护结果、记忆更新、失败证据、Skill 与最终成功轨迹。</p><strong>硬件证据与决策结局都是主干</strong></article>
-        <article><span>C / CURATION</span><h3>策展层</h3><p>去脚手架、轨迹化简、质量检查、去重去污染与可复放验证。</p><strong>保留能重建维护决策的经历</strong></article>
-        <article><span>E / EXPERIMENT</span><h3>实验层</h3><p>组织任务与数据组合，开展 Midtrain、本体健康四面板对照和泛化验证。</p><strong>从训练结果反哺维护任务</strong></article>
+        <article><span>A / ACTION</span><h3>机器人动作</h3><p>学习动作与参数组成的执行序列，以真实物理结局、风险、成本和维护后复测验证。</p><strong>动作与参数 → 真实结局</strong></article>
+        <article><span>T / TOOL</span><h3>工具调用</h3><p>学习工具名称、参数、调用顺序和停止时机，以真实工具回执及后续任务结局验证。</p><strong>工具与顺序 → 实际反馈</strong></article>
+        <article><span>M / MEMORY</span><h3>记忆管理</h3><p>学习写入、修改、保留或失效的具体内容与作用范围，以文件差异和后续行为验证。</p><strong>记忆更新 → 后续行为</strong></article>
+      </div>
+
+      <div class="pipeline-layers ladder-roles">
+        <article><span>01 / COMPRESS</span><h3>压缩失败经验</h3><p>把真实失败转化为有来源、有适用范围的 Skill，避免重复错误；Skill 不能记录题目答案。</p></article>
+        <article><span>02 / SEARCH</span><h3>提高搜索效率</h3><p>利用已有 Skill 选择下一步，失败后只回到有用现场局部重试，不在每个快照枚举所有可能。</p></article>
+        <article><span>03 / DISTILL</span><h3>把经验留给学生</h3><p>教师与学生使用相同模型权重；最终样本不含 Ladder，训练效果仍由 Benchmark 独立检验。</p></article>
+      </div>
+
+      <div class="subsection-heading figure-heading"><span>4.3</span><h3>生成之后如何交接</h3><p>保留生成、策展与实验三层各自的责任。</p></div>
+      <div class="pipeline-layers pipeline-contracts">
+        <article><span>G / GENERATION</span><h3>生成层</h3><p>教师搜索产生机器人动作、工具调用和记忆操作，同时保存真实反馈、失败证据、Skill 与候选成功轨迹。</p><strong>真实执行，不用文本编造结局</strong></article>
+        <article><span>C / CURATION</span><h3>策展层</h3><p>撤掉 Ladder、化简轨迹、检查质量、去重去污染、按独立任务经历划分数据，并验证成功轨迹能够重放。</p><strong>只交付证据完整且不依赖 Ladder 的轨迹</strong></article>
+        <article><span>E / EXPERIMENT</span><h3>实验层</h3><p>组织任务与数据组合，开展 Midtrain、四面板对照和泛化验证；固定其他条件，只允许模型权重变化。</p><strong>用独立评测检验经验是否真正内化</strong></article>
       </div>
 
       <div class="data-output">
-        <span>TARGET TRAINING SAMPLE</span>
-        <p>本体观测 + 任务需求 + 维护行动 + 复测与记忆更新</p>
-        <strong>HARDWARE + MEMORY → MIDTRAIN DATA</strong>
+        <span>CANDIDATE TRAINING DATA</span>
+        <p>无 Ladder 的机器人动作、<br>工具调用与记忆操作序列</p>
+        <strong>目标约 10 亿 TOKEN · 候选预算 · 尚未构建 / 未执行训练</strong>
       </div>
     </section>
   </main>
