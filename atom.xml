@@ -12,7 +12,7 @@
     <![CDATA[小木虫的技术报告、科学探究以及生活杂谈 | Tech notes, science explorations & life musings]]>
   </subtitle>
   <title>小木虫的个人主页</title>
-  <updated>2026-12-07T06:23:48.000Z</updated>
+  <updated>2026-12-10T13:06:47.000Z</updated>
   <entry>
     <author>
       <name>x1aomuchong</name>
@@ -22,17 +22,17 @@
     <category term="具身智能" scheme="https://x1aomuchong.github.io/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"/>
     <category term="VLM" scheme="https://x1aomuchong.github.io/tags/VLM/"/>
     <content>
-      <![CDATA[<p>RoboticsVLM 的顶层目标是<strong>长程本体健康管理与维护</strong>：让同一机器人在持续运行和任务切换中，同时管理硬件状态与关于自身的记忆，通过检查、维护、复测和选择性更新保持长期任务能力。</p><p><a href="/robo-vlm/">打开 RoboticsVLM Project Atlas</a></p><p>展示页包括：</p><ul><li>五个研究篇章、二十个具体节点组成的交互式研究路线图；</li><li>运行层、实验层与评测层分离的三层 Harness，以及 Task 公开文件、私有状态和最终产物的完整文件树；</li><li>健康信念、信息获取、维护决策和维护后记忆四面板评测，强调真实结局、独立样本与公平对照；</li><li>教师提出操作、失败更新 Skill 并局部回退、成功独立验收，最终撤梯与化简的教师搜索自蒸馏方案。</li></ul><p>当前选定基座为 Qwen4-35B-A3B，但页面只声明数据编码检查，不声明真实推理、完整教师搜索验收或训练收益。研究仓库仍为私有，本页仅公开项目展示内容。</p><section class="post-related" aria-label="相关文章"><h2 class="post-related-title">相关文章</h2><ul class="post-related-list"><li><a href="/2026/09/27/photopeaks-demo/"><span class="post-related-date">2026-09-27</span><span class="post-related-name">PhotoPeaks — 从完整风格意图到可回放的参数化调色</span></a></li></ul></section><section class="post-share" aria-label="分享本文"><span class="post-share-label">分享：</span><button type="button" class="post-share-btn" data-share="twitter" aria-label="分享到 X">X</button><button type="button" class="post-share-btn" data-share="weibo" aria-label="分享到微博">微博</button><button type="button" class="post-share-btn" data-share="copy" aria-label="复制链接">复制链接</button></section>]]>
+      <![CDATA[<p>RoboticsVLM 关注<strong>长程硬件健康与记忆有效性</strong>：让同一机器人在持续运行和任务切换中，通过受控代码执行、监测、维护、复测和选择性记忆更新，保持长期任务能力。</p><p><a href="/robo-vlm/">打开 RoboticsVLM Embodied Runtime</a></p><p>新版交互展示包括：</p><ul><li>七自由度厨房机械臂与双关节机械臂两种场景，支持 3D 视角拖动、场景切换和六阶段滚动任务叙事；</li><li>运行层、实验层与评测层严格隔离的三层架构，以及可聚焦查看的跨层信号流和模块说明；</li><li>防篡改双账本、物理结局优先的独立评分，以及健康判断、主动巡检、维护收益、记忆更新和代码演化五个诊断维度；</li><li>经独立核验、去污染、撤除教师脚手架和逐轮梯度掩码的数据加工流程。</li></ul><p>页面同时区分双物理引擎已验证的运行能力、当前暴露的操作与规划短板，以及尚待开展的对照训练和真实硬件迁移。研究仓库仍为私有，本页仅公开项目展示内容。</p><section class="post-related" aria-label="相关文章"><h2 class="post-related-title">相关文章</h2><ul class="post-related-list"><li><a href="/2026/09/27/photopeaks-demo/"><span class="post-related-date">2026-09-27</span><span class="post-related-name">PhotoPeaks — 从完整风格意图到可回放的参数化调色</span></a></li></ul></section><section class="post-share" aria-label="分享本文"><span class="post-share-label">分享：</span><button type="button" class="post-share-btn" data-share="twitter" aria-label="分享到 X">X</button><button type="button" class="post-share-btn" data-share="weibo" aria-label="分享到微博">微博</button><button type="button" class="post-share-btn" data-share="copy" aria-label="复制链接">复制链接</button></section>]]>
     </content>
     <id>https://x1aomuchong.github.io/2026/12/01/robo-vlm-demo/</id>
     <link href="https://x1aomuchong.github.io/2026/12/01/robo-vlm-demo/"/>
     <published>2026-12-01T04:47:10.000Z</published>
     <summary>
-      <![CDATA[<p>RoboticsVLM 的顶层目标是<strong>长程本体健康管理与维护</strong>：让同一机器人在持续运行和任务切换中，同时管理硬件状态与关于自身的记忆，通过检查、维护、复测和选择性更新保持长期任务能力。</p>
-<p><a href="/robo-vlm/">打]]>
+      <![CDATA[<p>RoboticsVLM 关注<strong>长程硬件健康与记忆有效性</strong>：让同一机器人在持续运行和任务切换中，通过受控代码执行、监测、维护、复测和选择性记忆更新，保持长期任务能力。</p>
+<p><a href="/robo-vlm/">打开 Robotics]]>
     </summary>
-    <title>RoboticsVLM — 长程本体健康管理与维护</title>
-    <updated>2026-12-07T06:23:48.000Z</updated>
+    <title>RoboticsVLM — Embodied Runtime 与长程本体健康</title>
+    <updated>2026-12-10T13:06:47.000Z</updated>
   </entry>
   <entry>
     <author>

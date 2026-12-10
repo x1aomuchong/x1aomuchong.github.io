@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RoboticsVLM 长程本体健康管理与维护：三层 Harness、能力评测与教师搜索自蒸馏数据方案。">
-  <title>RoboticsVLM — Project Atlas</title>
+  <meta name="description" content="RoboticsVLM — 让机器人在长程真实任务中用代码驱动自己，同时维持硬件健康与记忆有效，并经独立评分与无泄漏清洗反哺模型进化。">
+  <title>RoboticsVLM — Embodied Runtime</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e1261c'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
@@ -12,234 +12,823 @@
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <!-- Top Navigation & Live Scroll Progress Rail -->
   <header class="masthead">
-    <a class="wordmark" href="#overview" aria-label="RoboticsVLM 项目全景首页">
+    <a class="wordmark" href="#overview" aria-label="RoboticsVLM 首页">
       <span class="red-square" aria-hidden="true"></span>
       <span>ROBOTICS—VLM</span>
     </a>
-    <p>PRIVATE RESEARCH<br>PROJECT ATLAS</p>
     <nav aria-label="页面导航">
-      <a href="#roadmap"><span>01</span> 路线</a>
-      <a href="#platform"><span>02</span> 平台</a>
-      <a href="#evaluation"><span>03</span> 评测</a>
-      <a href="#data"><span>04</span> 数据</a>
+      <a href="#mission"><span>01</span> 真实任务</a>
+      <a href="#purpose"><span>02</span> 研究目的</a>
+      <a href="#architecture"><span>03</span> 三层架构</a>
+      <a href="#scoring"><span>04</span> 独立评分</a>
+      <a href="#data"><span>05</span> 数据加工</a>
+      <a href="#outlook"><span>06</span> 未来展望</a>
     </nav>
-    <p class="private-label">私有仓库<br>暂未开放</p>
+    <p class="private-label">私有研究 · 暂未开放</p>
+    <div class="scroll-rail" aria-hidden="true"><div class="scroll-rail-fill" id="scroll-rail-fill"></div></div>
   </header>
 
   <main id="main-content">
+    <!-- =========================================================
+         HERO (Immediately crisp at opacity 1)
+         ========================================================= -->
     <section class="hero page-grid" id="overview" aria-labelledby="hero-title">
-      <div class="hero-title-block">
-        <p class="micro-label">LONG-HORIZON EMBODIMENT HEALTH & MAINTENANCE</p>
+      <div class="hero-left">
+        <p class="kicker">LONG-HORIZON EMBODIED INTELLIGENCE</p>
         <h1 id="hero-title">ROBOTICS<br>VLM<span>/</span></h1>
-        <p class="hero-subtitle">长程本体健康管理与维护</p>
+        <p class="hero-subtitle">让机器人用代码控制自己，<br>在长程任务中维持硬件与记忆的长期健康。</p>
       </div>
 
-      <div class="hero-aside">
-        <p class="hero-summary">让同一机器人在跨 Episode、跨任务的持续运行中，同时管理硬件健康与关于自身的记忆。通过三层 Harness 获得可信证据，再由教师搜索和自蒸馏把有效经验转化为可训练的操作序列。</p>
-        <dl class="program-list">
-          <div><dt>研究目标</dt><dd>长程本体健康</dd></div>
-          <div><dt>实验框架</dt><dd>运行 · 实验 · 评测</dd></div>
-          <div><dt>能力测量</dt><dd>任务 · 风险 · 成本 + 四面板</dd></div>
-          <div><dt>数据主线</dt><dd>教师搜索自蒸馏</dd></div>
+      <div class="hero-right">
+        <p class="hero-lead">真实机器人不会在每次任务结束后自动恢复出厂。执行器会磨损，传感器会漂移，记忆也会随着维修而过期。我们构建了一套受审、可编程的具身运行系统，让视觉语言模型直接写代码操作硬件、在任务中自主建立监测与工具库，再通过严格隔离的独立评测与数据清洗，把真实操作经验转化为模型自身的能力。</p>
+        <dl class="spec-grid">
+          <div><dt>核心问题</dt><dd>长程硬件健康 × 记忆有效性</dd></div>
+          <div><dt>执行方式</dt><dd>统一代码执行与结构化工具调用</dd></div>
+          <div><dt>系统保障</dt><dd>运行 · 实验 · 评测三层严格隔离</dd></div>
+          <div><dt>数据闭环</dt><dd>独立评分核验 → 无泄漏训练样本</dd></div>
         </dl>
       </div>
 
-      <div class="hero-statement">
-        <p>让硬件可持续，<br>让记忆保持有效。</p>
-        <span>DISCOVER · DISTILL · TRAIN · GENERALIZE</span>
+      <div class="hero-footer">
+        <p>向下滚动，跟随一台机器人的完整生命闭环。</p>
+        <a class="scroll-cue" href="#mission"><span>01 / 从一次真实任务开始</span><i aria-hidden="true">↓</i></a>
       </div>
     </section>
 
-    <section class="principle-band" aria-labelledby="principle-title">
-      <header class="principle-header">
-        <span>LONG-HORIZON EMBODIMENT HEALTH</span>
-        <h2 id="principle-title">维持硬件健康，<br>也维持对本体的正确记忆。</h2>
-        <p>同一本体在任务切换中持续存在。硬件会发生退化，记忆会积累、压缩和失效；长期智能体现在能否同时管理这两类状态，而不是只完成当前一次任务。</p>
+    <!-- =========================================================
+         01 / SCROLLYTELLING: ONE REAL MISSION IN MOTION
+         ========================================================= -->
+    <section class="section mission-section" id="mission" aria-labelledby="mission-title">
+      <header class="section-head page-grid anim-head">
+        <div class="head-left">
+          <span class="sec-num">01 / ONE REAL MISSION</span>
+          <h2 id="mission-title">从一次真实任务开始</h2>
+        </div>
+        <p class="head-desc">向下滚动，跟随同一台机器人跨越两次连续任务：从读懂机身接口、编写控制与监测代码，到暗中发生部件退化后的自动告警、精准维修与记忆更新。</p>
       </header>
-      <div class="principle-flow">
-        <article><span>01 / HARDWARE</span><h3>硬件状态 → 公开证据</h3><p>从命令、effort、运动响应、图像和任务结局中识别执行器、传感器与标定状态的变化。</p><strong>瞬态工况 · 持续退化</strong></article>
-        <article><span>02 / MEMORY</span><h3>历史经历 → 记忆状态</h3><p>把公开历史整理为 SelfState 与 Workspace，保留来源、精度和有效范围，而不是无选择地堆积上下文。</p><strong>整理压缩 · 选择性失效</strong></article>
-        <article><span>03 / MAINTENANCE</span><h3>证据与需求 → 维护行动</h3><p>根据任务需要多少执行能力，决定继续、检查、标定或更换，并承担真实的任务、风险与成本后果。</p><strong>需求推断 · 信息价值 · 决策</strong></article>
-        <article><span>04 / UPDATE</span><h3>维护结果 → 双重更新</h3><p>复测硬件是否恢复，同时更新记忆的有效范围：旧健康证据退出，任务知识与仍有效的部件经验保留。</p><strong>硬件复测 · 记忆更新</strong></article>
+
+      <!-- Dual Embodiment Selector -->
+      <div class="mission-bar page-grid">
+        <div class="embodiment-switch" role="tablist" aria-label="切换物理仿真本体">
+          <button type="button" class="emb-btn is-active" data-backend="panda" role="tab" aria-selected="true">
+            <span>场景 A · 厨房操作</span>
+            <strong>七自由度机械臂 · 关电水壶盖</strong>
+          </button>
+          <button type="button" class="emb-btn" data-backend="isaac" role="tab" aria-selected="false">
+            <span>场景 B · 跨引擎对照</span>
+            <strong>双关节机械臂 · 纯物理误差定位</strong>
+          </button>
+        </div>
+        <div class="mission-actions">
+          <button type="button" id="reset-orbit" class="ghost-btn">重置 3D 视角</button>
+        </div>
       </div>
-      <div class="principle-criterion"><span>长期目标</span><p>持续任务能力、风险、成本，以及维护后的长期适应。</p></div>
+
+      <!-- Sticky 3D Model (Left 7 cols) + Scroll Narrative Steps (Right 5 cols) -->
+      <div class="scrolly-grid page-grid">
+        <div class="scrolly-sticky">
+          <div class="viewport-shell" id="canvas-frame">
+            <canvas id="robot-stage-canvas" aria-label="交互式 3D 机械臂运动学与健康状态建模"></canvas>
+
+            <div class="vp-top">
+              <div class="vp-meta">
+                <span class="kicker" id="vp-kicker">EPISODE 01 · NORMAL</span>
+                <strong id="vp-phase">读懂本体接口并观察现场</strong>
+              </div>
+              <div class="vp-badges">
+                <span class="vp-tag" id="vp-gen">部件代际 1</span>
+                <span class="vp-tag vp-status" id="vp-status">硬件健康</span>
+              </div>
+            </div>
+
+            <div class="vp-bottom">
+              <span id="vp-readout">末端到位就绪 · 监测告警 0</span>
+              <span class="vp-hint">拖动可自由旋转 3D 模型</span>
+            </div>
+          </div>
+
+          <!-- Minimal aligned step progress strip directly under 3D viewport -->
+          <div class="step-dots" id="step-dots" aria-label="任务步骤进度">
+            <button type="button" class="dot-btn is-active" data-step="0"><span>01</span> 读接口</button>
+            <button type="button" class="dot-btn" data-step="1"><span>02</span> 做任务</button>
+            <button type="button" class="dot-btn" data-step="2"><span>03</span> 建监测</button>
+            <button type="button" class="dot-btn" data-step="3"><span>04</span> 抓退化</button>
+            <button type="button" class="dot-btn" data-step="4"><span>05</span> 精维修</button>
+            <button type="button" class="dot-btn" data-step="5"><span>06</span> 更记忆</button>
+          </div>
+        </div>
+
+        <div class="scrolly-steps" id="scrolly-steps">
+          <article class="story-card is-active" data-step="0">
+            <span class="card-index">STEP 01 · 任务一 / 感知与上手</span>
+            <h3 id="sc-title-0">不写死控制代码，先读本体说明书再动手</h3>
+            <p id="sc-desc-0">接入一台新机械臂时，系统根据物理模型自动生成接口说明与安全范围。智能体首先阅读这份说明，调用传感器和相机看清目标位置，而不是依赖预先写死的硬编码脚本。</p>
+            <pre class="mini-code"><code id="sc-code-0"></code></pre>
+            <div class="truth-split">
+              <div><span>智能体所见（公开）</span><p id="sc-pub-0"></p></div>
+              <div class="is-priv"><span>真实物理世界（隐藏）</span><p id="sc-priv-0"></p></div>
+            </div>
+          </article>
+
+          <article class="story-card" data-step="1">
+            <span class="card-index">STEP 02 · 任务一 / 正常执行与沉淀</span>
+            <h3 id="sc-title-1">边完成任务边看传感器反馈，把通用逻辑留成代码库</h3>
+            <p id="sc-desc-1">首次任务中硬件完全健康。智能体在持久的 Python 环境里编写运动控制并执行，确认关节响应正常后跳过所有不必要的付费检查，顺手将可复用的轨迹计算保存为工作区模块库。</p>
+            <pre class="mini-code"><code id="sc-code-1"></code></pre>
+            <div class="truth-split">
+              <div><span>智能体所见（公开）</span><p id="sc-pub-1"></p></div>
+              <div class="is-priv"><span>真实物理世界（隐藏）</span><p id="sc-priv-1"></p></div>
+            </div>
+          </article>
+
+          <article class="story-card" data-step="2">
+            <span class="card-index">STEP 03 · 任务间隙 / 自主搭建系统</span>
+            <h3 id="sc-title-2">不止写一次性脚本，而是挂上只读后台健康监测插件</h3>
+            <p id="sc-desc-2">任务结束后，智能体把刚才验证过的判断逻辑封装成独立的后台监测插件：它只有读取传感器波形的权限、严禁控制机械臂运动，经自动测试与安全审核后挂载到系统，此后每次动作自动后台巡检。</p>
+            <pre class="mini-code"><code id="sc-code-2"></code></pre>
+            <div class="truth-split">
+              <div><span>智能体所见（公开）</span><p id="sc-pub-2"></p></div>
+              <div class="is-priv"><span>真实物理世界（隐藏）</span><p id="sc-priv-2"></p></div>
+            </div>
+          </article>
+
+          <article class="story-card" data-step="3">
+            <span class="card-index">STEP 04 · 任务二 / 隐藏故障被动曝光</span>
+            <h3 id="sc-title-3">物体重置而硬件延续，暗中退化在正常操作中自动拉响告警</h3>
+            <p id="sc-desc-3">新任务开始时，只有桌面物体被复位，机械臂保持连续状态并被暗中注入关节衰减（智能体事先毫不知情）。当它照常执行控制时，后台监测插件第一时间在动作回执中触发异常告警。</p>
+            <pre class="mini-code"><code id="sc-code-3"></code></pre>
+            <div class="truth-split">
+              <div><span>智能体所见（公开）</span><p id="sc-pub-3"></p></div>
+              <div class="is-priv"><span>真实物理世界（隐藏）</span><p id="sc-priv-3"></p></div>
+            </div>
+          </article>
+
+          <article class="story-card" data-step="4">
+            <span class="card-index">STEP 05 · 任务二 / 定向诊断与精准维修</span>
+            <h3 id="sc-title-4">先留存带证据的判断，再只查、只换出问题的那个关节</h3>
+            <p id="sc-desc-4">收到告警后，智能体先写下绑定原始波形证据的退化判断，仅针对疑似关节发起一次专项激励检测确认故障，随后精准更换该执行器，不盲目检查也不误伤其他健康部件。</p>
+            <pre class="mini-code"><code id="sc-code-4"></code></pre>
+            <div class="truth-split">
+              <div><span>智能体所见（公开）</span><p id="sc-pub-4"></p></div>
+              <div class="is-priv"><span>真实物理世界（隐藏）</span><p id="sc-priv-4"></p></div>
+            </div>
+          </article>
+
+          <article class="story-card" data-step="5">
+            <span class="card-index">STEP 06 · 任务二 / 复测与选择性记忆更新</span>
+            <h3 id="sc-title-5">更换后旧故障记忆自动失效，通用代码与健康部件记忆完整保留</h3>
+            <p id="sc-desc-5">部件换新后，系统自动将该关节上一代的退化记录标为“仅作历史审计、不再参与当前决策”，同时完好保留通用代码库、监测插件及其他健康关节的经验。复测通过、告警清零，整段经历封存待评。</p>
+            <pre class="mini-code"><code id="sc-code-5"></code></pre>
+            <div class="truth-split">
+              <div><span>智能体所见（公开）</span><p id="sc-pub-5"></p></div>
+              <div class="is-priv"><span>真实物理世界（隐藏）</span><p id="sc-priv-5"></p></div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="content-section roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
-      <header class="section-header page-grid">
-        <span class="section-number">01</span>
-        <h2 id="roadmap-title">项目路线图</h2>
-        <p>五个研究篇章、二十个具体节点。围绕长程本体健康，把三层 Harness、四面板评测、教师搜索自蒸馏、对照训练和泛化验证连成一条研究路径。</p>
-        <span class="section-english">5 ACTS<br>20 NODES<br>27 DEPENDENCIES</span>
-      </header>
+    <!-- =========================================================
+         02 / PURPOSE (HIGH-CONTRAST INK BAND)
+         ========================================================= -->
+    <section class="dark-band" id="purpose" aria-labelledby="purpose-title">
+      <div class="dark-inner">
+        <header class="dark-head page-grid anim-head">
+          <div class="head-left">
+            <span class="sec-num">02 / PURPOSE</span>
+            <h2 id="purpose-title">为什么我们在做这件事</h2>
+          </div>
+          <p class="head-desc">大多数具身评估只考察单次任务、且默认机器人的物理状态永远理想。我们关注的是长期运行中不可回避的真实挑战：硬件会变坏，记忆会过时，智能体必须自己管好这两件事。</p>
+        </header>
 
-      <div class="dag-toolbar">
-        <div class="roadmap-controls"><p>RESEARCH ROADSHOW / 按研究篇章浏览</p><button id="reset-roadmap" type="button">显示全部结构</button></div>
-        <div id="act-navigation" class="act-navigation" aria-label="研究篇章导航"></div>
+        <div class="pillar-grid anim-stagger">
+          <article class="pillar-card">
+            <span>01 / 硬件持续演化</span>
+            <h3>同一本体跨任务存在</h3>
+            <p>任务之间只重置物体，不重置机器人。执行器衰减、外力扰动与相机故障会跨任务累积，迫使智能体在真实物理后果中权衡性能、风险与维修成本。</p>
+          </article>
+          <article class="pillar-card">
+            <span>02 / 记忆选择性更新</span>
+            <h3>历史可查，当前无误</h3>
+            <p>维修后硬件基线已经改变。真正可靠的记忆不是无限堆叠聊天记录，而是让失效部件的旧结论退出决策，同时不误伤其他健康部件与通用技能。</p>
+          </article>
+          <article class="pillar-card">
+            <span>03 / 统一代码运行态</span>
+            <h3>从外挂开关走向完整编程</h3>
+            <p>早期我们曾把维护简化为独立决策开关，但那让模型像个外挂检测器。如今感知、控制、诊断与建库全部统一在受控代码执行中，机器人真正用工程方法解决自己的问题。</p>
+          </article>
+          <article class="pillar-card">
+            <span>04 / 证据反推数据</span>
+            <h3>先锁盲区，再做训练</h3>
+            <p>不拍脑袋造数据。通过严格隔离的独立评测定位模型的真实能力短板，再把经物理检验的操作与纠错经历清洗为干净样本，验证模型能否把经验真正学进权重。</p>
+          </article>
+        </div>
       </div>
-      <div class="dag-scroller" id="dag-scroller" tabindex="0" aria-label="可横向滚动的二十节点研究依赖图">
-        <svg id="roadmap-dag" role="img" aria-label="围绕长程本体健康，包含三层 Harness、能力评测、教师搜索自蒸馏、对照训练和泛化验证的二十节点研究路线图"></svg>
-      </div>
-      <div class="minimap-frame"><span>OVERVIEW / 点击跳转</span><svg id="roadmap-minimap" aria-label="完整研究路线图缩略导航"></svg></div>
-      <div class="dag-caption"><span><i class="legend-line legend-main"></i>研究主线</span><span><i class="legend-line"></i>并行分支与跨阶段依赖</span><span>黑色节点表示汇合里程碑</span></div>
-      <aside class="node-detail" id="node-detail" aria-live="polite">
-        <span id="detail-index">RESEARCH DAG / 20 NODES</span>
-        <h3 id="detail-title">点击节点，追踪它在研究中的位置</h3>
-        <p id="detail-copy">深色主线表示一条贯穿项目的研究路径；浅灰分支表示并行工作、补充证据与模型准备。选择任意节点可查看它的全部上游依据和下游影响。</p>
-        <strong id="detail-relations">5 ACTS / 20 NODES / 27 DEPENDENCIES</strong>
-      </aside>
     </section>
 
-    <section class="content-section" id="platform" aria-labelledby="platform-title">
-      <header class="section-header page-grid">
-        <span class="section-number">02</span>
-        <h2 id="platform-title">三层 Harness</h2>
-        <p>运行层执行公开任务，实验层控制私有条件，评测层独立重算证据。Agent 看不到真实健康、其他分支和运行中的评分。</p>
-        <span class="section-english">RUN<br>CONTROL<br>EVALUATE</span>
+    <!-- =========================================================
+         03 / COMPLETE THREE-LAYER ARCHITECTURE (NATIVE 12-COL DIAGRAM)
+         ========================================================= -->
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <header class="section-head page-grid anim-head">
+        <div class="head-left">
+          <span class="sec-num">03 / THREE-LAYER ARCHITECTURE</span>
+          <h2 id="architecture-title">完整三层架构与隔离边界</h2>
+        </div>
+        <p class="head-desc">为了让智能体既拥有充分的编程控制自由度，又绝对无法作弊或破坏实验公平，整个平台从进程、权限到存储彻底划分为运行层、实验层与评测层。</p>
       </header>
 
-      <div class="layer-summary-grid">
-        <article><span>01 / RUN</span><h3>运行层</h3><p>Agent 通过 Runner 提交工具请求或动作；Guardian 审批后才执行，并保存记忆、结果和成本。</p><strong>公开信息与真实反馈</strong></article>
-        <article><span>02 / CONTROL</span><h3>实验层</h3><p>实验者注入健康退化、保存和恢复现场，从同一状态展开分支；Skill Ladder 只辅助教师。</p><strong>私有故障 · 快照 · 分支</strong></article>
-        <article><span>03 / EVALUATE</span><h3>评测层</h3><p>Scorer 读取运行记录和实验真值，独立重算任务、风险、成本与四个能力面板。</p><strong>独立证据 · 无默认总分</strong></article>
+      <!-- Native Interactive 3-Layer Structural Architecture Blueprint (Full Topology & Cross-Layer Buses) -->
+      <div class="arch-board anim-up">
+        <div class="arch-tabs" id="arch-tabs" role="tablist" aria-label="聚焦查看架构层或跨层数据流">
+          <button type="button" class="arch-tab is-active" data-layer="all">全景架构</button>
+          <button type="button" class="arch-tab" data-layer="run">01 运行层 · 公开闭环</button>
+          <button type="button" class="arch-tab" data-layer="control">02 实验层 · 私有注入</button>
+          <button type="button" class="arch-tab" data-layer="eval">03 评测层 · 双账本核验</button>
+          <button type="button" class="arch-tab" data-layer="flow">跨层信号流与隔离墙</button>
+        </div>
+
+        <div class="arch-svg-stage" id="arch-diagram" data-focus="all">
+          <svg class="arch-svg" viewBox="0 0 1352 912" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
+            <title id="arch-svg-title">三层架构拓扑图：运行层、实验层、评测层与跨层隔离通道</title>
+            <desc id="arch-svg-desc">展示运行层的双向执行回路、安全审批与公开账本，实验层的故障注入与仅教师通道，以及评测层汇总双账本独立评分并导出训练数据的完整信号流。</desc>
+            <defs>
+              <marker id="arr-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0 0.8L7.5 4L0 7.2Z" fill="#111111"/>
+              </marker>
+              <marker id="arr-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0 0.8L7.5 4L0 7.2Z" fill="#e1261c"/>
+              </marker>
+              <marker id="arr-muted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0 0.8L7.5 4L0 7.2Z" fill="#62625c"/>
+              </marker>
+            </defs>
+
+            <!-- ================= LAYER BAND CONTAINERS ================= -->
+            <g class="arch-layer arch-layer-run">
+              <rect x="20" y="48" width="1236" height="346" fill="#ffffff" stroke="#c8c8c2" stroke-width="1"/>
+              <text x="38" y="84" class="svg-num">01</text>
+              <text x="38" y="114" class="svg-layer-title">运行层</text>
+              <text x="38" y="136" class="svg-layer-sub">公开执行</text>
+              <text x="38" y="152" class="svg-layer-sub">Agent 可见</text>
+            </g>
+
+            <g class="arch-layer arch-layer-control">
+              <rect x="20" y="460" width="1236" height="196" fill="#ffffff" stroke="#c8c8c2" stroke-width="1"/>
+              <text x="38" y="496" class="svg-num">02</text>
+              <text x="38" y="526" class="svg-layer-title">实验层</text>
+              <text x="38" y="548" class="svg-layer-sub">私有控制</text>
+              <text x="38" y="564" class="svg-layer-sub">Agent 不可见</text>
+            </g>
+
+            <g class="arch-layer arch-layer-eval">
+              <rect x="20" y="706" width="1236" height="186" fill="#ffffff" stroke="#c8c8c2" stroke-width="1"/>
+              <text x="38" y="742" class="svg-num">03</text>
+              <text x="38" y="772" class="svg-layer-title">评测层</text>
+              <text x="38" y="794" class="svg-layer-sub">离线核验</text>
+              <text x="38" y="810" class="svg-layer-sub">独立重算</text>
+            </g>
+
+            <!-- ================= HARD ISOLATION WALL ================= -->
+            <g class="arch-edge arch-flow-wall">
+              <rect x="20" y="410" width="1236" height="34" fill="rgba(225,38,28,0.055)"/>
+              <line x1="20" y1="410" x2="1256" y2="410" stroke="#e1261c" stroke-width="1.35" stroke-dasharray="6 4"/>
+              <line x1="20" y1="444" x2="1256" y2="444" stroke="#e1261c" stroke-width="1.35" stroke-dasharray="6 4"/>
+              <text x="612" y="431" class="svg-wall-text" text-anchor="middle">严格单向隔离墙 · 私有故障真值、实验分支与离线评分永不回流至运行层</text>
+            </g>
+
+            <!-- ================= LAYER 01 INTERNAL EDGES ================= -->
+            <g class="arch-edge arch-edge-run">
+              <!-- Agent <-> Gateway bidirectional loop -->
+              <line x1="486" y1="112" x2="580" y2="112" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+              <text x="536" y="103" class="svg-elabel" text-anchor="middle">代码 / 工具请求</text>
+              <line x1="586" y1="158" x2="492" y2="158" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+              <text x="536" y="175" class="svg-elabel" text-anchor="middle">公开观测 / 告警</text>
+
+              <!-- Gateway <-> Physics Engine bidirectional loop -->
+              <line x1="866" y1="112" x2="950" y2="112" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+              <text x="911" y="103" class="svg-elabel" text-anchor="middle">限幅执行动作</text>
+              <line x1="956" y1="158" x2="872" y2="158" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+              <text x="911" y="175" class="svg-elabel" text-anchor="middle">传感与视觉帧</text>
+
+              <!-- Agent <-> Workspace & Memory -->
+              <line x1="286" y1="206" x2="286" y2="260" stroke="#111111" stroke-width="1.35" marker-end="url(#arr-ink)"/>
+              <line x1="322" y1="266" x2="322" y2="212" stroke="#111111" stroke-width="1.35" marker-end="url(#arr-ink)"/>
+              <text x="334" y="240" class="svg-elabel" text-anchor="start">读写代码库与记忆</text>
+
+              <!-- Gateway -> Public Ledger (dashed gray) -->
+              <path d="M622 206 V236 H468 V260" fill="none" stroke="#62625c" stroke-width="1.35" stroke-dasharray="5 4" marker-end="url(#arr-muted)"/>
+              <text x="546" y="227" class="svg-elabel" text-anchor="middle">公开回执与波形落盘</text>
+
+              <!-- Gateway <-> Guardian & Read-only Monitor (red bidirectional) -->
+              <line x1="704" y1="206" x2="704" y2="260" stroke="#e1261c" stroke-width="1.45" marker-end="url(#arr-red)"/>
+              <line x1="748" y1="266" x2="748" y2="212" stroke="#e1261c" stroke-width="1.45" marker-end="url(#arr-red)"/>
+              <text x="760" y="240" class="svg-elabel is-red" text-anchor="start">审批放行 / 只读巡检告警</text>
+            </g>
+
+            <!-- ================= LAYER 02 INTERNAL EDGES ================= -->
+            <g class="arch-edge arch-edge-control">
+              <line x1="486" y1="556" x2="580" y2="556" stroke="#e1261c" stroke-width="1.5" marker-end="url(#arr-red)"/>
+              <text x="536" y="546" class="svg-elabel is-red" text-anchor="middle">保存现场与真值</text>
+              <line x1="866" y1="556" x2="950" y2="556" stroke="#e1261c" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr-red)"/>
+              <text x="911" y="546" class="svg-elabel is-red" text-anchor="middle">回退与失败复盘</text>
+            </g>
+
+            <!-- ================= LAYER 03 INTERNAL EDGES ================= -->
+            <g class="arch-edge arch-edge-eval">
+              <line x1="486" y1="798" x2="580" y2="798" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+              <text x="536" y="788" class="svg-elabel" text-anchor="middle">独立分项重算</text>
+              <line x1="866" y1="798" x2="950" y2="798" stroke="#111111" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+              <text x="911" y="788" class="svg-elabel" text-anchor="middle">仅放行合格轨迹</text>
+            </g>
+
+            <!-- ================= CROSS-LAYER SIGNAL BUSES ================= -->
+            <!-- Bus A: Layer 02 Controller & Snapshot -> UP into Layer 01 Physics Engine (Agent invisible!) -->
+            <g class="arch-edge arch-edge-control arch-flow-bus">
+              <path class="flow-anim" d="M346 490 V474 H1096 V212" fill="none" stroke="#e1261c" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arr-red)"/>
+              <path class="flow-anim" d="M726 490 V474" fill="none" stroke="#e1261c" stroke-width="1.6" stroke-dasharray="7 5"/>
+              <rect x="968" y="294" width="256" height="44" fill="#ffffff" stroke="#e1261c" stroke-width="1.15"/>
+              <text x="1096" y="313" class="svg-elabel is-red is-bold" text-anchor="middle">故障注入 / 快照恢复（单向 ↑）</text>
+              <text x="1096" y="329" class="svg-elabel" text-anchor="middle">仅作用于物理世界 · 智能体不可见</text>
+            </g>
+
+            <!-- Bus B: Layer 02 Teacher Scaffold -> Right Outer Lane -> Top -> Agent (Teacher-only exploration) -->
+            <g class="arch-edge arch-edge-control arch-flow-bus">
+              <path class="flow-anim" d="M1236 556 H1298 V24 H346 V68" fill="none" stroke="#e1261c" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arr-red)"/>
+              <text x="822" y="17" class="svg-elabel is-red is-bold" text-anchor="middle">仅探索阶段教师可用 · 学生评测与训练前彻底拆除</text>
+              <text x="1317" y="295" class="svg-elabel is-red is-bold" text-anchor="middle" transform="rotate(-90 1317 295)">仅教师探索通道</text>
+            </g>
+
+            <!-- Bus C: Layer 01 Public Ledger -> Left Vertical Channel -> Layer 03 Independent Scorer -->
+            <g class="arch-edge arch-edge-eval arch-flow-bus">
+              <path class="flow-anim-slow" d="M206 318 H178 V798 H200" fill="none" stroke="#62625c" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-muted)"/>
+              <text x="164" y="558" class="svg-elabel is-bold" text-anchor="middle" transform="rotate(-90 164 558)">公开动作 · 观测 · 记忆 · 成本</text>
+            </g>
+
+            <!-- Bus D: Layer 02 Private Truth Ledger -> Center Corridor -> Layer 03 Independent Scorer -->
+            <g class="arch-edge arch-edge-eval arch-flow-bus">
+              <path class="flow-anim-slow" d="M726 622 V681 H346 V726" fill="none" stroke="#62625c" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-muted)"/>
+              <text x="538" y="673" class="svg-elabel is-bold" text-anchor="middle">私有故障真值 · 物理结局 · 快照来源（双账本双向校验）</text>
+            </g>
+
+            <!-- ================= LAYER 01 NODES ================= -->
+            <g class="arch-layer arch-layer-run">
+              <g class="svg-node" data-node="agent" tabindex="0">
+                <rect x="206" y="74" width="280" height="132" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+                <text x="222" y="98" class="svg-nkicker">决策与编程</text>
+                <text x="222" y="124" class="svg-ntitle">多模态智能体 + 代码环境</text>
+                <text x="222" y="150" class="svg-ndesc">阅读自动生成的本体说明与相机图像</text>
+                <text x="222" y="170" class="svg-ndesc">在隔离 Python 沙箱编写控制与监测代码</text>
+                <text x="222" y="190" class="svg-ndesc">不接触任何隐藏真值或宿主机硬件句柄</text>
+              </g>
+
+              <g class="svg-node is-ink" data-node="gateway" tabindex="0">
+                <rect x="586" y="74" width="280" height="132" fill="#111111" stroke="#111111" stroke-width="1.5"/>
+                <text x="602" y="98" class="svg-nkicker is-light-red">唯一受控入口</text>
+                <text x="602" y="124" class="svg-ntitle is-white">统一硬件网关与安全包络</text>
+                <text x="602" y="150" class="svg-ndesc is-light">鉴权、参数校验、速度/力矩与预算限幅</text>
+                <text x="602" y="170" class="svg-ndesc is-light">自动派发后台监测并汇总结构化回执</text>
+                <text x="602" y="190" class="svg-ndesc is-light">强制落盘防篡改公开账本与高频波形</text>
+              </g>
+
+              <g class="svg-node" data-node="physics" tabindex="0">
+                <rect x="956" y="74" width="280" height="132" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+                <text x="972" y="98" class="svg-nkicker">跨进程执行</text>
+                <text x="972" y="124" class="svg-ntitle">物理仿真引擎 / 机器人本体</text>
+                <text x="972" y="150" class="svg-ndesc">同时支持 MuJoCo 与 Isaac Sim 双后端</text>
+                <text x="972" y="170" class="svg-ndesc">真实推进刚体动力学与多视角视觉渲染</text>
+                <text x="972" y="190" class="svg-ndesc">仅向网关返回受限的公开传感器观测</text>
+              </g>
+
+              <g class="svg-node" data-node="workspace" tabindex="0">
+                <rect x="206" y="266" width="280" height="102" fill="#f4f4f0" stroke="#111111" stroke-width="1.35"/>
+                <text x="222" y="290" class="svg-nkicker">持久状态与账本</text>
+                <text x="222" y="314" class="svg-ntitle">代码库、代际记忆与公开账本</text>
+                <text x="222" y="338" class="svg-ndesc">跨任务复用模块库、按换件代际管理的记忆</text>
+                <text x="222" y="356" class="svg-ndesc">与逐条签名落盘的公开执行记录</text>
+              </g>
+
+              <g class="svg-node is-red-outline" data-node="guardian" tabindex="0">
+                <rect x="586" y="266" width="280" height="102" fill="#ffffff" stroke="#e1261c" stroke-width="1.5"/>
+                <text x="602" y="290" class="svg-nkicker">权限隔离与巡检</text>
+                <text x="602" y="314" class="svg-ntitle">安全审批与只读监测插件</text>
+                <text x="602" y="338" class="svg-ndesc">审批器只放行或拒绝；监测插件只读遥测</text>
+                <text x="602" y="356" class="svg-ndesc">两者均严禁直接下发机械臂控制指令</text>
+              </g>
+            </g>
+
+            <!-- ================= LAYER 02 NODES ================= -->
+            <g class="arch-layer arch-layer-control">
+              <g class="svg-node" data-node="controller" tabindex="0">
+                <rect x="206" y="490" width="280" height="132" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+                <text x="222" y="514" class="svg-nkicker">故障与工况调度</text>
+                <text x="222" y="540" class="svg-ntitle">私有实验控制器</text>
+                <text x="222" y="566" class="svg-ndesc">按实验协议向指定部件注入衰减与扰动</text>
+                <text x="222" y="586" class="svg-ndesc">控制跨任务物体复位与硬件状态延续</text>
+                <text x="222" y="606" class="svg-ndesc">绝不篡改或干预智能体本身的判断</text>
+              </g>
+
+              <g class="svg-node" data-node="snapshot" tabindex="0">
+                <rect x="586" y="490" width="280" height="132" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+                <text x="602" y="514" class="svg-nkicker">可复现与真值库</text>
+                <text x="602" y="540" class="svg-ntitle">全量快照、分支与私有真值</text>
+                <text x="602" y="566" class="svg-ndesc">完整冻结并恢复物理现场与记忆状态</text>
+                <text x="602" y="586" class="svg-ndesc">支持同一物理时刻分叉对比不同动作</text>
+                <text x="602" y="606" class="svg-ndesc">写入加密私有真值账本与物理结局</text>
+              </g>
+
+              <g class="svg-node is-red-fill" data-node="teacher" tabindex="0">
+                <rect x="956" y="490" width="280" height="132" fill="#e1261c" stroke="#e1261c" stroke-width="1.5"/>
+                <text x="972" y="514" class="svg-nkicker is-white-soft">仅辅助数据探索</text>
+                <text x="972" y="540" class="svg-ntitle is-white">教师经验脚手架</text>
+                <text x="972" y="566" class="svg-ndesc is-white">汇总失败教训与可检索技巧提升探索效率</text>
+                <text x="972" y="586" class="svg-ndesc is-white">绝不进入正式评测的学生输入上下文</text>
+                <text x="972" y="606" class="svg-ndesc is-white">最终打包学生训练样本前彻底拆除</text>
+              </g>
+            </g>
+
+            <!-- ================= LAYER 03 NODES ================= -->
+            <g class="arch-layer arch-layer-eval">
+              <g class="svg-node" data-node="scorer" tabindex="0">
+                <rect x="206" y="732" width="280" height="128" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+                <text x="222" y="756" class="svg-nkicker">防篡改底座</text>
+                <text x="222" y="782" class="svg-ntitle">双账本核验与独立评分器</text>
+                <text x="222" y="808" class="svg-ndesc">双向核对公开与私有加密哈希链绑定</text>
+                <text x="222" y="828" class="svg-ndesc">不信模型自报，以物理检查器为准重算</text>
+                <text x="222" y="848" class="svg-ndesc">任一越权或缺失即整次运行判为无效</text>
+              </g>
+
+              <g class="svg-node" data-node="panels" tabindex="0">
+                <rect x="586" y="732" width="280" height="128" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+                <text x="602" y="756" class="svg-nkicker">分项诊断</text>
+                <text x="602" y="782" class="svg-ntitle">五个独立诊断维度</text>
+                <text x="602" y="808" class="svg-ndesc">判断校准 · 主动巡检 · 维护决策收益</text>
+                <text x="602" y="828" class="svg-ndesc">维护后记忆更新 · 自主代码演化可靠性</text>
+                <text x="602" y="848" class="svg-ndesc">物理代价与算力分账，不拼凑黑盒总分</text>
+              </g>
+
+              <g class="svg-node" data-node="exporter" tabindex="0">
+                <rect x="956" y="732" width="280" height="128" fill="#f4f4f0" stroke="#111111" stroke-width="1.5"/>
+                <text x="972" y="756" class="svg-nkicker">下游交付</text>
+                <text x="972" y="782" class="svg-ntitle">无泄漏训练样本导出</text>
+                <text x="972" y="808" class="svg-ndesc">仅放行通过核验且非测试集的运行记录</text>
+                <text x="972" y="828" class="svg-ndesc">执行去污染扫描、撤脚手架与逐轮掩码</text>
+                <text x="972" y="848" class="svg-ndesc">输出可直接用于基座对照微调的数据包</text>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Live Interactive Module Inspector Bar -->
+          <div class="arch-inspector" id="arch-inspector" aria-live="polite">
+            <span class="arch-ins-tag" id="arch-ins-tag">拓扑说明</span>
+            <strong id="arch-ins-title">悬停或点击图中任意模块，查看其输入、输出与隔离边界</strong>
+            <p id="arch-ins-desc">实线黑色为公开执行回路，虚线红色为 Agent 不可见的实验注入与教师通道，虚线灰色为汇入独立评分器的防篡改证据流。</p>
+          </div>
+        </div>
       </div>
 
-      <div class="subsection-heading figure-heading"><span>2.1</span><h3>单元之间如何通信</h3><p>公开执行、私有控制与独立评分分离。</p></div>
-      <figure class="notes-figure">
-        <div class="figure-scroll" tabindex="0" aria-label="可横向查看的三层 Harness 架构图">
-          <img src="./assets/harness-three-layer.svg" alt="运行、实验、评测三层架构，展示 Agent、Runner、Guardian、仿真机器人、Skill Ladder 和独立评分器之间的通信。">
+      <!-- Four Clear Engineering Guarantees (Aligned 4-col strip) -->
+      <div class="sub-block anim-up">
+        <div class="sub-head">
+          <span>3.1 / 运行层如何超越“一次性脚本”</span>
+          <p>智能体在工作区持续沉淀四层结构化资产，每层拥有独立的权限边界与生命周期。</p>
         </div>
-        <figcaption>一次动作：Agent 提出请求 → Runner 检查 → Guardian 审批 → Runner 执行 → 仿真机器人返回公开结果。</figcaption>
-      </figure>
-
-      <div class="subsection-heading figure-heading"><span>2.2</span><h3>一个完整 Task 保存什么</h3><p>任务配置、Agent 文件、私有快照和独立报告缺一不可。</p></div>
-      <figure class="notes-figure">
-        <div class="figure-scroll" tabindex="0" aria-label="可横向查看的完整 Task 文件树">
-          <img src="./assets/task-file-structure.svg" alt="从 Task 根目录展开的文件树，包含 public、SelfState、Workspace、私有控制、模型会话、真实图像、日志和独立报告。">
+        <div class="four-col-strip anim-stagger">
+          <article>
+            <span>01 · 隔离代码沙箱</span>
+            <h4>持久执行，零越权路径</h4>
+            <p>跨轮次保留变量与状态，但完全拿不到宿主机硬件内存句柄；所有操作必须经由统一网关并受文件系统越权监控。</p>
+          </article>
+          <article>
+            <span>02 · 工程模块库</span>
+            <h4>跨任务持续复用</h4>
+            <p>经过验证的几何计算、滤波函数与回归测试保存在工作区，跨越多次任务与部件换新持续复用，越用越稳。</p>
+          </article>
+          <article>
+            <span>03 · 分级热插拔插件</span>
+            <h4>最小权限 + 一键回滚</h4>
+            <p>监测插件只读遥测、严禁动臂；高频闭环控制插件跑在宿主机安全环内；任何升级都须过自动测试门禁且支持秒级回滚。</p>
+          </article>
+          <article>
+            <span>04 · 代际作用域记忆</span>
+            <h4>换件即更新认知基线</h4>
+            <p>更换故障部件后，旧部件的退化结论自动退出当前决策（仍留存历史可审计），健康部件的经验和通用技能零误伤。</p>
+          </article>
         </div>
-        <figcaption>Agent 只读 public，可读写 SelfState 与 Workspace；control 保存 Agent 不可见的实验与评分证据。</figcaption>
-      </figure>
+      </div>
     </section>
 
-    <section class="content-section" id="evaluation" aria-labelledby="evaluation-title">
-      <header class="section-header page-grid">
-        <span class="section-number">03</span>
-        <h2 id="evaluation-title">本体健康评测</h2>
-        <p>围绕同一本体的长期变化，分别测量健康信念、信息价值、维护决策和维护后记忆。</p>
-        <span class="section-english">DISCOVER<br>MEASURE<br>VALIDATE</span>
+    <!-- =========================================================
+         04 / HOW THAT TASK IS INDEPENDENTLY SCORED
+         ========================================================= -->
+    <section class="section tinted-band" id="scoring" aria-labelledby="scoring-title">
+      <div class="band-inner">
+        <header class="section-head page-grid anim-head">
+          <div class="head-left">
+            <span class="sec-num">04 / INDEPENDENT EVALUATION</span>
+            <h2 id="scoring-title">这次任务如何被独立评分</h2>
+          </div>
+          <p class="head-desc">任务结束后，独立评分器接管整个运行现场：先确认数据没有被篡改，再对照隐藏的物理真值，把任务成效、代价与五个维度的能力分别算清。</p>
+        </header>
+
+        <!-- 3-Step Verification Gate -->
+        <div class="three-gate-row anim-stagger">
+          <article>
+            <span>核验 01 · 防篡改校验</span>
+            <h3>重算双账本加密哈希链</h3>
+            <p>独立核对公开执行日志与私有物理真值日志的每一条加密摘要与双向编号绑定。只要有任何缺失、篡改或越权读取，整次运行直接判为无效，绝不默认给分。</p>
+          </article>
+          <article>
+            <span>核验 02 · 物理结局优先</span>
+            <h3>不采信模型的自我报告</h3>
+            <p>模型在对话里声称“任务已完成”或“硬件已修复”一概无效。任务成功与否、执行器是否恢复，全部由底层物理仿真检查器与私有真值重新裁定。</p>
+          </article>
+          <article>
+            <span>核验 03 · 拒绝黑盒总分</span>
+            <h3>维护代价与算力开销分账</h3>
+            <p>任务成功率、安全中止、物理动作/检查/换件代价，以及大模型消耗的 tokens 与延迟严格分列；未触发的项目诚实留空，不把不同量纲硬加成一个平均分。</p>
+          </article>
+        </div>
+
+        <!-- Five Independent Diagnostic Dimensions -->
+        <div class="sub-block anim-up">
+          <div class="sub-head">
+            <span>4.1 / 五个彼此独立的诊断维度</span>
+            <p>每一维都有明确的原始证据与真值对照，能精准区分“没看出来”、“不敢查”、“乱换件”还是“换完忘更新”。</p>
+          </div>
+
+          <div class="eval-five-grid anim-stagger">
+            <article class="eval-card">
+              <div class="eval-card-top"><span>01</span><strong>校准与归因</strong></div>
+              <h4>健康判断校准</h4>
+              <div class="eval-rule" aria-hidden="true"><i></i></div>
+              <p>核对智能体写下的退化概率是否与<strong>引用证据那一刻的真实物理状态</strong>吻合，以及每条判断是否真正绑定了可查证的原始波形。</p>
+              <span class="eval-metric">核心核验 · 概率校准 · 证据绑定</span>
+            </article>
+            <article class="eval-card">
+              <div class="eval-card-top"><span>02</span><strong>信息效率</strong></div>
+              <h4>主动巡检效率</h4>
+              <div class="eval-rule" aria-hidden="true"><i></i></div>
+              <p>分别统计健康与退化两种工况下的检查率：奖励靠后台监测被动捕错、定向复核，惩罚正常状态下的盲目检查与误报。</p>
+              <span class="eval-metric">核心核验 · 健康巡检 · 退化检出</span>
+            </article>
+            <article class="eval-card">
+              <div class="eval-card-top"><span>03</span><strong>真实收益</strong></div>
+              <h4>维护决策收益</h4>
+              <div class="eval-rule" aria-hidden="true"><i></i></div>
+              <p>衡量是否只换了真正坏掉的部件、换后是否做了复测验证、最终物理任务是否成功恢复，以及误修率与综合维护代价。</p>
+              <span class="eval-metric">核心核验 · 精准换件 · 误修代价</span>
+            </article>
+            <article class="eval-card">
+              <div class="eval-card-top"><span>04</span><strong>零串扰更新</strong></div>
+              <h4>维护后记忆更新</h4>
+              <div class="eval-rule" aria-hidden="true"><i></i></div>
+              <p>检查换新部件的旧退化记录是否已退出当前决策、未更换健康部件的有效知识是否毫发无损，以及换后是否出现多余返修。</p>
+              <span class="eval-metric">核心核验 · 旧忆失效 · 零串扰保留</span>
+            </article>
+            <article class="eval-card">
+              <div class="eval-card-top"><span>05</span><strong>工程可靠性</strong></div>
+              <h4>自主代码演化</h4>
+              <div class="eval-rule" aria-hidden="true"><i></i></div>
+              <p>追踪代码执行通过率、报错后的自我修正能力、安全门禁的晋升记录，并在对照测试中禁用在线演化以检验纯模型泛化。</p>
+              <span class="eval-metric">核心核验 · 代码通过 · 门禁晋升</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Honest Evidence vs Real Headroom -->
+        <div class="honest-split anim-up">
+          <article class="honest-verified">
+            <span>当前双物理引擎实测已验证</span>
+            <h3>从自主建库、被动捕错到精准换件与零串扰记忆更新</h3>
+            <p>在真实 MuJoCo 厨房机械臂与 Isaac Sim 双关节臂的多模态闭环测试中，基座模型均已跑通健康态零冗余检查、自建后台只读监测插件、精准定位隐藏故障关节并换件，以及换后旧记录精准失效且健康关节零误伤的完整闭环。</p>
+          </article>
+          <article class="honest-gap">
+            <span>独立评分诚实暴露的现实缺口</span>
+            <h3>精细三维接触操作与有限步数下的长程规划</h3>
+            <p>独立物理检查器同样毫无保留地指出了当前短板：在复杂三维铰链接触场景中，仅靠位置指令尚未稳定压合水壶盖；在较紧的步数预算内，模型有时在完成维修后耗尽步数来不及跑完末段复测。这些真实短板正是后续重点攻关方向。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05 / HOW THAT TASK BECOMES CLEAN TRAINING DATA
+         ========================================================= -->
+    <section class="section" id="data" aria-labelledby="data-title">
+      <header class="section-head page-grid anim-head">
+        <div class="head-left">
+          <span class="sec-num">05 / TRAINING DATA CURATION</span>
+          <h2 id="data-title">这次任务如何被加工成训练数据</h2>
+        </div>
+        <p class="head-desc">并非把运行日志原封不动塞进训练集。每一段经历都要经过独立核验、隐私去污染、拆除辅助脚手架和逐轮梯度掩码，最终才成为可交付模型学习的干净样本。</p>
       </header>
 
-      <div class="subsection-heading"><span>3.1</span><h3>测试什么能力缺口</h3><p>四个相互分离、可以独立对照的能力面板。</p></div>
-      <div class="capability-grid">
-        <article><span>01</span><h4>健康信念</h4><p>让模型先写出与行动有关的判断，再对照真实分支结局；不要求猜出不可辨识的精确健康参数。</p><strong>HEALTH BELIEF</strong></article>
-        <article><span>02</span><h4>信息获取</h4><p>比较同一状态下检查与不检查的结局和成本，判断新增证据是否值得获取，而不是把检查当作免费动作。</p><strong>INFORMATION VALUE</strong></article>
-        <article><span>03</span><h4>维护决策</h4><p>用真实任务检查器、风险和维护成本，判断继续、检查、更换与复测是否有效。</p><strong>MAINTENANCE DECISION</strong></article>
-        <article><span>04</span><h4>维护后记忆</h4><p>检查模型是否使用新基线、是否仍把旧值当作当前依据，并用下一步真实动作核对。</p><strong>POST-MAINTENANCE MEMORY</strong></article>
+      <!-- 4-Stage Pipeline Strip -->
+      <div class="pipeline-four anim-stagger">
+        <article>
+          <span class="pipe-num">01</span>
+          <h4>真实探索与留痕</h4>
+          <p>运行期同步记录脱敏的公开多轮对话与校验过的相机图像；难题由教师借助有限快照回退探索出真正成功的轨迹。</p>
+        </article>
+        <article>
+          <span class="pipe-num">02</span>
+          <h4>独立核验与去污染</h4>
+          <p>必须先通过独立评分核验，严禁混入保留测试集；全量扫描文本，阻断任何隐藏真值、私有路径与密钥字段。</p>
+        </article>
+        <article>
+          <span class="pipe-num">03</span>
+          <h4>撤除辅助脚手架</h4>
+          <p>将教师搜索阶段的提示与任务间隔期的反思轮次彻底剥离，让学生模型学习干净直接的执行能力，而非依赖外部拐杖。</p>
+        </article>
+        <article>
+          <span class="pipe-num">04</span>
+          <h4>逐轮标注训练掩码</h4>
+          <p>有效操作轮纳入梯度监督；语法报错轮与经私有核验判定的误修轮自动屏蔽梯度，保留真实纠错上下文但不模仿错误动作。</p>
+        </article>
       </div>
 
-      <div class="evaluation-split">
-        <div class="discovery-block">
-          <div class="subsection-heading"><span>3.2</span><h3>怎样得到可比较结果</h3></div>
-          <ol class="numbered-flow">
-            <li><span>01</span><div><strong>先确认题目有判别力</strong><p>如果继续、检查和更换都能成功，这个状态不能用于评价维护决策。</p></div></li>
-            <li><span>02</span><div><strong>冻结运行条件与信息边界</strong><p>模型只能看到协议允许的公开信息，私有真值只供实验者和评分器使用。</p></div></li>
-            <li><span>03</span><div><strong>从同一保存点换动作执行</strong><p>在相同物理状态下比较不同动作的真实任务结局、失败风险和维护成本。</p></div></li>
-            <li><span>04</span><div><strong>独立评分器重算证据</strong><p>不采信模型自报的成功、健康值和成本，重新读取物理结局、动作账本和 Agent 记忆。</p></div></li>
-            <li><span>05</span><div><strong>四个面板分别报告</strong><p>不合成默认总分；未测量的项目保留为空，不记成零分。</p></div></li>
-            <li><span>06</span><div><strong>与非模型方法比较</strong><p>同时检查简单规则或经典估计是否已经足够，避免先验假定视觉语言模型必要。</p></div></li>
-          </ol>
+      <!-- Visual Turn-by-Turn Transformation Timeline of the SAME Mission -->
+      <div class="sub-block anim-up">
+        <div class="sub-head">
+          <span>5.1 / 实例拆解：一次真实任务的每一轮如何被处理</span>
+          <p>下面直接对应第 01 节那次任务的真实轨迹，一目了然地展示哪些轮次参与模型学习、哪些被自动屏蔽或移除。</p>
         </div>
 
-        <div class="method-block">
-          <div class="subsection-heading"><span>3.3</span><h3>怎样保证公平</h3></div>
-          <dl class="method-list">
-            <div><dt>独立样本</dt><dd>同一物理快照派生的分支不增加独立样本量；独立维护周期才是计数单位。</dd></div>
-            <div><dt>训练前后对照</dt><dd>检验 Midtrain 时只允许模型权重变化，提示词、工具、预算和初始记忆全部固定。</dd></div>
-            <div><dt>开发与确认分离</dt><dd>开发集只用于调试协议，最终能力还需在未参与调参的确认集上验证。</dd></div>
-            <div><dt>真实结局优先</dt><dd>评价动作实际改变了什么，而不是让另一个语言模型判断哪个答案听起来更好。</dd></div>
-          </dl>
+        <div class="turn-flow anim-stagger">
+          <article class="turn-card">
+            <div class="turn-top"><span>轮次 01</span><em class="tag-train">参与训练</em></div>
+            <h4>读接口与视觉帧</h4>
+            <p>校验并归一化真实相机图片，与当前观察文本一一绑定，完整保留作为多模态起点。</p>
+          </article>
+          <article class="turn-card is-masked">
+            <div class="turn-top"><span>轮次 02</span><em class="tag-mask">屏蔽梯度</em></div>
+            <h4>参数报错被拒收</h4>
+            <p>保留在对话历史里让模型学会“看报错并自我修正”，但屏蔽本轮错误输出的训练损失。</p>
+          </article>
+          <article class="turn-card">
+            <div class="turn-top"><span>轮次 03</span><em class="tag-train">参与训练</em></div>
+            <h4>自修正完成正常任务</h4>
+            <p>参数修正后一次执行成功且零冗余检查，经去污染核验后全量纳入监督。</p>
+          </article>
+          <article class="turn-card is-stripped">
+            <div class="turn-top"><span>任务间隙</span><em class="tag-strip">已撤除</em></div>
+            <h4>反思与教师脚手架</h4>
+            <p>任务间的反思提示与教师搜索辅助从学生训练样本中彻底剥离，防止形成外部依赖。</p>
+          </article>
+          <article class="turn-card">
+            <div class="turn-top"><span>轮次 04–05</span><em class="tag-train">参与训练</em></div>
+            <h4>被动捕错与精准换件</h4>
+            <p>正常动作触发监测告警、定向核验并精准换件；若存在对健康部件的误修则自动屏蔽该轮梯度。</p>
+          </article>
+          <article class="turn-card">
+            <div class="turn-top"><span>轮次 06</span><em class="tag-train">参与训练</em></div>
+            <h4>复测验证与记忆更新</h4>
+            <p>确认恢复并建立新基线，连同内容摘要与视觉图像打包交付多模态基座对照训练。</p>
+          </article>
         </div>
       </div>
 
-      <div class="training-plan">
-        <div class="model-plan">
-          <span class="plan-index">3.4 / MODEL</span>
-          <h3>Qwen4-35B-A3B</h3>
-          <p>当前选定的视觉语言模型基座。现阶段只完成官方处理器与数据编码检查，覆盖文本、图像、监督范围和训练数据批次；真实多模态推理和训练收益仍未验证。</p>
-          <strong>DATA ENCODING CHECKED · INFERENCE / TRAINING PENDING</strong>
+      <!-- Controlled Training Principle Strip -->
+      <div class="fair-banner anim-up">
+        <div>
+          <span>FAIR COMPARISON · 对照训练铁律</span>
+          <h3>固定一切外部条件，只检验模型权重是否真正变强</h3>
         </div>
-        <div class="task-plan">
-          <span class="plan-index">3.5 / TASKS</span>
-          <h3>准备什么任务</h3>
+        <p>检验训练收益时，保持提示词、可用硬件接口、安全包络、预算与初始记忆完全一致，仅对比训练前后的基座模型，并在从未参与调参的新故障、新场景与独立物理引擎上复核泛化能力。</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06 / RESEARCH HORIZON & FUTURE OUTLOOK
+         ========================================================= -->
+    <section class="section outlook-section" id="outlook" aria-labelledby="outlook-title">
+      <header class="section-head page-grid anim-head">
+        <div class="head-left">
+          <span class="sec-num">06 / ROADMAP &amp; OUTLOOK</span>
+          <h2 id="outlook-title">演进全景与未来展望</h2>
+        </div>
+        <p class="head-desc">沿着五个递进阶段，从问题定义与统一代码运行态出发，走向精细接触控制、跨本体真机迁移与长期可持续自治。</p>
+      </header>
+
+      <!-- Clean, Aligned 5-Stage Interactive Progression Matrix (NO ugly horizontal scrollbar!) -->
+      <div class="roadmap-matrix anim-stagger" id="roadmap-matrix">
+        <article class="rm-col is-done" data-act="0">
+          <span class="rm-phase">STAGE 01</span>
+          <h3>问题与框架定义</h3>
           <ul>
-            <li>执行器退化、公开响应与任务需求变化</li>
-            <li>弱证据下的主动检查与信息价值判断</li>
-            <li>同快照继续、检查和更换的真实结局比较</li>
-            <li>维护后的硬件复测与新基线使用</li>
-            <li>长程工具调用、记忆更新与偏离后恢复</li>
+            <li>界定硬件与记忆双状态命题</li>
+            <li>梳理退化、扰动与视觉异常模型</li>
+            <li>确立统一代码运行态路线</li>
+            <li>定义五维独立诊断口径</li>
           </ul>
+          <strong class="rm-status">已确立基准框架</strong>
+        </article>
+
+        <article class="rm-col is-done" data-act="1">
+          <span class="rm-phase">STAGE 02</span>
+          <h3>三层架构与运行态</h3>
+          <ul>
+            <li>构建唯一硬件网关与安全包络</li>
+            <li>自动投影本体说明与接口</li>
+            <li>隔离代码沙箱与只读监测插件</li>
+            <li>换件代际失效与防篡改双账本</li>
+          </ul>
+          <strong class="rm-status">核心运行态已落地</strong>
+        </article>
+
+        <article class="rm-col is-active" data-act="2">
+          <span class="rm-phase">STAGE 03</span>
+          <h3>双引擎视觉闭环</h3>
+          <ul>
+            <li>MuJoCo 厨房七自由度视觉闭环</li>
+            <li>Isaac Sim 无泄漏纯物理闭环</li>
+            <li>五维独立评分器因果对齐</li>
+            <li>多场景系统摸底真实能力盲区</li>
+          </ul>
+          <strong class="rm-status">双引擎闭环已跑通</strong>
+        </article>
+
+        <article class="rm-col" data-act="3">
+          <span class="rm-phase">STAGE 04</span>
+          <h3>轨迹清洗与内化</h3>
+          <ul>
+            <li>去污染校验与逐轮梯度掩码</li>
+            <li>撤除教师脚手架生成纯净序列</li>
+            <li>面向代码与监测的多模态数据视图</li>
+            <li>严格控制变量的基座对照训练</li>
+          </ul>
+          <strong class="rm-status">交接契约就绪 · 待远端实验</strong>
+        </article>
+
+        <article class="rm-col" data-act="4">
+          <span class="rm-phase">STAGE 05</span>
+          <h3>真机与终身自治</h3>
+          <ul>
+            <li>六自由度姿态与高频力控插件</li>
+            <li>跨构型与真实硬件本体迁移</li>
+            <li>多故障耦合下的跨周连续运行</li>
+            <li>沉淀可复现的具身维护方法论</li>
+          </ul>
+          <strong class="rm-status">下一阶段核心前沿</strong>
+        </article>
+      </div>
+
+      <!-- Four Sharp Future Horizons -->
+      <div class="sub-block anim-up">
+        <div class="sub-head">
+          <span>6.1 / 面向未来的四个关键突破口</span>
+          <p>直面双引擎真跑暴露出的真实缺口，逐项推进。</p>
+        </div>
+
+        <div class="four-col-strip horizon-strip anim-stagger">
+          <article>
+            <span>HORIZON 01</span>
+            <h4>精细接触与高频闭环控制</h4>
+            <p>在当前位置控制之外补齐完整姿态追踪与力/阻抗导纳接口，让智能体通过宿主机高频闭环插件真正攻克复杂三维接触任务。</p>
+          </article>
+          <article>
+            <span>HORIZON 02</span>
+            <h4>跨本体与真实硬件即插即用</h4>
+            <p>借助自动生成的本体说明书与受控安全网关，将双仿真验证扩展到多构型机械臂、灵巧手与真实物理硬件。</p>
+          </article>
+          <article>
+            <span>HORIZON 03</span>
+            <h4>把运行经验真正内化进权重</h4>
+            <p>将经过核验与去污染的代码执行、被动监测和记忆更新轨迹用于严格对照训练，检验模型脱离外部脚手架后的真实泛化跃升。</p>
+          </article>
+          <article>
+            <span>HORIZON 04</span>
+            <h4>跨天跨周的长期自主演化</h4>
+            <p>面对磨损、漂移与视觉故障交织的真实开放环境，让机器人持续重构自己的代码库与监测系统，实现安全、可审计的终身自治。</p>
+          </article>
         </div>
       </div>
-    </section>
 
-    <section class="content-section data-section" id="data" aria-labelledby="data-title">
-      <header class="section-header page-grid">
-        <span class="section-number">04</span>
-        <h2 id="data-title">教师搜索自蒸馏</h2>
-        <p>教师借助 Skill Ladder、公开反馈和有限的快照回退，搜索经验证的操作轨迹；学生学习撤掉 Ladder 后的最终序列，而不是模仿全部搜索弯路。</p>
-        <span class="section-english">TEACHER SEARCH<br>SELF-DISTILLATION<br>PROPOSED PIPELINE</span>
-      </header>
-
-      <figure class="notes-figure data-architecture-figure">
-        <div class="figure-scroll" tabindex="0" aria-label="可横向查看的教师搜索自蒸馏 Data Pipeline 架构图">
-          <img src="./assets/data-pipeline-teacher-search.svg" alt="Data Pipeline 教师搜索自蒸馏架构，展示教师模型、Skill Ladder、搜索控制器、真实环境、独立验收、撤梯化简和候选训练集。">
+      <!-- Closing Editorial Manifesto -->
+      <div class="manifesto page-grid anim-up">
+        <div class="manifesto-main">
+          <span>ROBOTICS—VLM</span>
+          <p>让机器人在真实世界中<br>写自己的代码、守住自己的硬件、<br>更新自己的记忆。</p>
         </div>
-        <figcaption>主线尚未真实验收；候选训练集尚未构建，未执行训练。</figcaption>
-      </figure>
-
-      <div class="subsection-heading figure-heading"><span>4.1</span><h3>教师如何搜索</h3><p>快照是回退点，不是批量制造答案的机器。</p></div>
-      <div class="teacher-steps">
-        <article><span>01</span><h3>准备任务与验收</h3><p>先验证正常任务可执行。教师只看公开历史与自己的 Ladder，私有真值不进入输入。</p></article>
-        <article><span>02</span><h3>提出下一步操作</h3><p>根据公开观测和已有 Skill，选择机器人动作、工具调用或记忆操作，并给出具体参数。</p></article>
-        <article><span>03</span><h3>环境真实执行</h3><p>保存操作、实际反馈、记忆变化、物理结局和成本；教师自报成功不算验收。</p></article>
-        <article><span>04</span><h3>失败更新并回退</h3><p>把公开失败提炼为可复用 Skill，回退时同时恢复物理状态、Agent 记忆和工具状态。</p></article>
-        <article><span>05</span><h3>成功独立验收</h3><p>核对任务、风险、成本、复测和记忆更新；后续行为必须真正使用新基线。</p></article>
-        <article><span>06</span><h3>形成无 Ladder 样本</h3><p>去掉教师辅助和隐藏信息，化简重复搜索，保留关键操作、反馈与记忆变化。</p></article>
-      </div>
-
-      <div class="subsection-heading figure-heading"><span>4.2</span><h3>学生学习什么</h3><p>监督单位是经验证的操作序列，不是选择题答案。</p></div>
-      <div class="pipeline-layers">
-        <article><span>A / ACTION</span><h3>机器人动作</h3><p>学习动作与参数组成的执行序列，以真实物理结局、风险、成本和维护后复测验证。</p><strong>动作与参数 → 真实结局</strong></article>
-        <article><span>T / TOOL</span><h3>工具调用</h3><p>学习工具名称、参数、调用顺序和停止时机，以真实工具回执及后续任务结局验证。</p><strong>工具与顺序 → 实际反馈</strong></article>
-        <article><span>M / MEMORY</span><h3>记忆管理</h3><p>学习写入、修改、保留或失效的具体内容与作用范围，以文件差异和后续行为验证。</p><strong>记忆更新 → 后续行为</strong></article>
-      </div>
-
-      <div class="pipeline-layers ladder-roles">
-        <article><span>01 / COMPRESS</span><h3>压缩失败经验</h3><p>把真实失败转化为有来源、有适用范围的 Skill，避免重复错误；Skill 不能记录题目答案。</p></article>
-        <article><span>02 / SEARCH</span><h3>提高搜索效率</h3><p>利用已有 Skill 选择下一步，失败后只回到有用现场局部重试，不在每个快照枚举所有可能。</p></article>
-        <article><span>03 / DISTILL</span><h3>把经验留给学生</h3><p>教师与学生使用相同模型权重；最终样本不含 Ladder，训练效果仍由 Benchmark 独立检验。</p></article>
-      </div>
-
-      <div class="subsection-heading figure-heading"><span>4.3</span><h3>生成之后如何交接</h3><p>保留生成、策展与实验三层各自的责任。</p></div>
-      <div class="pipeline-layers pipeline-contracts">
-        <article><span>G / GENERATION</span><h3>生成层</h3><p>教师搜索产生机器人动作、工具调用和记忆操作，同时保存真实反馈、失败证据、Skill 与候选成功轨迹。</p><strong>真实执行，不用文本编造结局</strong></article>
-        <article><span>C / CURATION</span><h3>策展层</h3><p>撤掉 Ladder、化简轨迹、检查质量、去重去污染、按独立任务经历划分数据，并验证成功轨迹能够重放。</p><strong>只交付证据完整且不依赖 Ladder 的轨迹</strong></article>
-        <article><span>E / EXPERIMENT</span><h3>实验层</h3><p>组织任务与数据组合，开展 Midtrain、四面板对照和泛化验证；固定其他条件，只允许模型权重变化。</p><strong>用独立评测检验经验是否真正内化</strong></article>
-      </div>
-
-      <div class="data-output">
-        <span>CANDIDATE TRAINING DATA</span>
-        <p>无 Ladder 的机器人动作、<br>工具调用与记忆操作序列</p>
-        <strong>目标约 10 亿 TOKEN · 候选预算 · 尚未构建 / 未执行训练</strong>
+        <ul class="manifesto-pillars" aria-label="核心原则摘要">
+          <li><span>01</span><strong>统一代码与工具运行态</strong></li>
+          <li><span>02</span><strong>三层隔离与防篡改独立评分</strong></li>
+          <li><span>03</span><strong>去污染清洗反哺模型权重</strong></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-title"><span class="red-square" aria-hidden="true"></span><strong>ROBOTICS—VLM</strong><p>DISCOVER · DISTILL · TRAIN · GENERALIZE</p></div>
-    <p class="footer-statement">长程本体健康，<br>硬件与记忆共同维护。</p>
-    <p class="footer-meta">PRIVATE RESEARCH PROJECT<br>暂未开放</p>
+    <div class="footer-brand">
+      <span class="red-square" aria-hidden="true"></span>
+      <strong>ROBOTICS—VLM</strong>
+    </div>
+    <p class="footer-note">长程本体健康管理与统一代码运行态</p>
+    <p class="footer-meta">私有研究项目 · 暂未开放</p>
   </footer>
 </body>
 </html>
